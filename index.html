@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06050d">
+<title>Luma — конфиденциальность и условия</title>
+<meta name="description" content="Какие данные собирает Luma, где они хранятся и правила использования приложения.">
+<style>
+:root{--bg:#06050d;--card:#100e1c;--line:#ffffff14;--text:#ecebf5;--muted:#aea9bf;--accent:#aa93ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.glow{position:fixed;inset:0 0 auto;height:560px;pointer-events:none;background:radial-gradient(60% 60% at 30% 10%,#623dc755,transparent 70%),radial-gradient(50% 50% at 80% 0%,#113f9850,transparent 70%)}
+header{position:relative;padding:calc(56px + env(safe-area-inset-top)) 22px 28px;max-width:760px;margin:0 auto}
+.logo{font-weight:900;font-size:44px;letter-spacing:-2px;margin:0}
+header p{color:var(--muted);margin:8px 0 0}
+nav{position:sticky;top:0;z-index:2;background:#06050dd9;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+nav div{max-width:760px;margin:0 auto;padding:12px 22px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav div::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--text);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;background:#ffffff10;border:1px solid var(--line)}
+nav a:hover{background:#ffffff1c}
+main{position:relative;max-width:760px;margin:0 auto;padding:28px 22px 80px}
+h2{font-size:28px;letter-spacing:-.5px;margin:44px 0 6px}
+h2:first-child{margin-top:8px}
+.sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:10px}
+.card h3 span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;font-size:16px;background:#aa93ff22}
+.card p,.card ul{margin:6px 0 0;color:#d4d1e2}
+.card ul{padding-left:20px}
+.card li{margin:3px 0}
+.tag{display:inline-block;font-size:12px;color:var(--accent);border:1px solid #aa93ff55;border-radius:999px;padding:1px 9px;margin-left:auto}
+.note{border-color:#ffb86b44;background:#1c140b}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:0 22px 40px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<header>
+<h1 class="logo">LUMA</h1>
+<p>Конфиденциальность и условия бета-версии. Обновлено 22 декабря 2026.</p>
+</header>
+<nav><div>
+<a href="#privacy">Конфиденциальность</a>
+<a href="#data">Какие данные</a>
+<a href="#permissions">Разрешения</a>
+<a href="#storage">Где хранятся</a>
+<a href="#rights">Ваши права</a>
+<a href="#terms">Условия</a>
+</div></nav>
+<main>
+
+<h2 id="privacy">Конфиденциальность</h2>
+<p class="sub">Luma — социальное приложение в бета-версии. Здесь описано, что приложение получает от вас и зачем.</p>
+<div class="card note"><p><b>Коротко.</b> Сообщения и публикации хранятся на серверах Cloudflare без сквозного шифрования. Профиль и публикации видят все зарегистрированные участники. Не отправляйте в Luma пароли, документы и другие чувствительные данные.</p></div>
+
+<h2 id="data">Какие данные мы получаем</h2>
+<p class="sub">Только то, что нужно для работы аккаунта, переписки и ленты.</p>
+<div class="grid">
+<div class="card"><h3><span>👤</span>Аккаунт<em class="tag">обязательно</em></h3>
+<ul><li>Username и отображаемое имя.</li><li>Пароль. Сервер хранит только его хеш (PBKDF2, 100 000 итераций) с солью, сам пароль не сохраняется.</li><li>Сессия входа с ограниченным сроком действия.</li></ul></div>
+<div class="card"><h3><span>🪪</span>Профиль<em class="tag">по желанию</em></h3>
+<ul><li>Фото профиля и текст «О себе».</li><li>Профиль виден всем зарегистрированным участникам.</li></ul></div>
+<div class="card"><h3><span>💬</span>Сообщения и публикации</h3>
+<ul><li>Текст сообщений, фото, альбомы, подписи, реакции и пересылки.</li><li>Сервер хранит журнал изменений, включая прежние версии отредактированных сообщений и публикаций.</li><li>Фото и файлы до 8 МБ доступны по длинной случайной ссылке. Любой, у кого есть ссылка, может открыть файл.</li></ul></div>
+<div class="card"><h3><span>✨</span>Ассистент Luma</h3>
+<p>Если вы пишете ассистенту, сообщения этого диалога отправляются в языковую модель Cloudflare Workers AI для ответа. Ассистент не видит другие ваши чаты и не имеет доступа к аккаунту.</p></div>
+<div class="card"><h3><span>🛡️</span>Жалобы и блокировки</h3>
+<p>Если вы жалуетесь на участника или публикацию, мы храним жалобу и причину. Список заблокированных вами людей хранится на сервере.</p></div>
+<div class="card"><h3><span>📈</span>Замеры плавности</h3>
+<p>Приложение может отправлять числовые замеры скорости кадров и задержек интерфейса вместе с номером сборки. В них нет текста, фото и идентификатора аккаунта. Замеры хранятся не дольше 7 дней.</p></div>
+<div class="card"><h3><span>🌐</span>Технические данные</h3>
+<p>Для защиты от подбора пароля сервер учитывает число попыток входа с IP-адреса. IP-адрес хранится только как хеш и только на время ограничения.</p></div>
+<div class="card"><h3><span>🔗</span>Превью ссылок</h3>
+<p>Когда вы вставляете HTTPS-ссылку в своё сообщение, телефон сам загружает её превью. Сайт может увидеть этот запрос ещё до отправки. Для входящих ссылок превью загружается только по нажатию. До 80 превью хранятся на устройстве до 7 дней.</p></div>
+</div>
+
+<h2 id="permissions">Разрешения на телефоне</h2>
+<p class="sub">Каждое разрешение запрашивается только когда нужно, и его можно отозвать в настройках iOS.</p>
+<div class="grid">
+<div class="card"><h3><span>🖼️</span>Фото</h3><p>Чтобы показать снимки в окне вложений и отправить выбранные. Можно дать доступ только к отдельным фото. Luma не загружает фото, которые вы не выбрали.</p></div>
+<div class="card"><h3><span>🎙️</span>Микрофон и распознавание речи</h3><p>Только для диктовки по вашему нажатию. Речь распознаёт встроенная служба Apple, текст попадает в черновик сообщения. Luma не сохраняет и не отправляет аудио на свой сервер.</p></div>
+<div class="card"><h3><span>📷</span>Камера</h3><p>Не используется.</p></div>
+<div class="card"><h3><span>📍</span>Геопозиция, контакты, реклама</h3><p>Не используются. В Luma нет рекламы и рекламных трекеров.</p></div>
+</div>
+
+<h2 id="storage">Где хранятся данные</h2>
+<div class="grid">
+<div class="card"><h3><span>☁️</span>Сервер</h3><p>Аккаунты, переписка, публикации и медиа хранятся в Cloudflare (Workers и Durable Objects). Данные передаются по HTTPS, но сквозного шифрования нет: технически сервер имеет доступ к содержимому.</p></div>
+<div class="card"><h3><span>📱</span>Устройство</h3><p>На телефоне хранится кэш переписки, черновики и изображения. После выхода из аккаунта кэш остаётся на устройстве. Очистить кэш изображений можно в «Настройки → Кэш изображений».</p></div>
+<div class="card"><h3><span>🔐</span>Личная синхронизация</h3><p>Раздел «Настройки → Синхронизация» по желанию подключает ваше собственное хранилище Cloudflare. Ключ от него даёт доступ ко всей копии. Не публикуйте его и не отправляйте в чат.</p></div>
+<div class="card"><h3><span>🤝</span>Передача третьим лицам</h3><p>Мы не продаём данные и не передаём их рекламодателям. Данные обрабатывают только Cloudflare как хостинг и Expo для доставки обновлений приложения.</p></div>
+</div>
+
+<h2 id="rights">Ваши права</h2>
+<div class="grid">
+<div class="card"><ul><li>Вы можете изменить профиль и удалить свои публикации в приложении.</li><li>Вы можете запросить копию своих данных или полное удаление аккаунта у разработчика. Мы удалим аккаунт и связанные с ним данные с сервера.</li><li>Пароль пока нельзя восстановить. Если вы его забыли, напишите разработчику.</li></ul></div>
+</div>
+
+<h2 id="terms">Условия использования</h2>
+<p class="sub">Luma находится в бета-тестировании. Пользуясь приложением, вы принимаете эти правила.</p>
+<div class="grid">
+<div class="card"><h3><span>✅</span>Можно</h3><ul><li>Публиковать свои фото и тексты.</li><li>Общаться с участниками и делиться публикациями.</li></ul></div>
+<div class="card"><h3><span>⛔</span>Нельзя</h3><ul><li>Отправлять спам и массовые сообщения.</li><li>Выдавать себя за других людей.</li><li>Публиковать чужие материалы без разрешения, незаконный контент, угрозы и травлю.</li><li>Пытаться получить доступ к чужим аккаунтам или нарушить работу сервиса.</li></ul></div>
+<div class="card"><h3><span>⚖️</span>Модерация</h3><p>За нарушения мы можем скрыть публикацию, ограничить или заморозить аккаунт. Жалобы на участников принимаются в приложении.</p></div>
+<div class="card"><h3><span>🧪</span>Бета-версия</h3><p>Функции могут меняться, работать с ошибками или исчезать. Мы стараемся сохранять данные, но не гарантируем их сохранность в бета-версии. Храните важное в другом месте.</p></div>
+<div class="card"><h3><span>📝</span>Изменения</h3><p>Мы можем обновлять эти условия. Дата последнего изменения указана вверху страницы.</p></div>
+</div>
+</main>
+<footer>© 2026 Luma</footer>
+</body>
+</html>
