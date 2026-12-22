@@ -7,7 +7,7 @@ const http = require('node:http')
 const playwright = require('playwright')
 
 const health = 'https://luma-pocket-social.odi44972.workers.dev/health'
-const files = ['index.html', 'en/index.html', 'open/index.html', 'open/open.js', 'status/index.html', 'status/status.js', 'service.css']
+const files = ['index.html', 'en/index.html', 'support/index.html', 'en/support/index.html', 'support/support.css', 'support/support.js', 'en/status/index.html', 'open/index.html', 'open/open.js', 'status/index.html', 'status/status.js', 'service.css']
 const mime = {html:'text/html', css:'text/css', js:'text/javascript'}
 const server = http.createServer((req, res) => {
   const file = req.url.replace(/^\/luma-legal\//,'').replace(/(^|\/)$/, '$1index.html')
@@ -60,7 +60,7 @@ async function run(engine, origin) {
         await page.setViewportSize({width,height})
         const bounds = await page.evaluate(() => ({
           width:document.documentElement.scrollWidth,
-          controls:[...document.querySelectorAll('.panel a, .panel input, .panel button, .locale')]
+          controls:[...document.querySelectorAll('.panel a, .panel input, .panel button, .locale, .language, .copy, .email')]
             .map(n => n.getBoundingClientRect()).filter(r => r.width)
             .every(r => r.left>=0 && r.right<=innerWidth && r.height>=44)
         }))
@@ -69,6 +69,26 @@ async function run(engine, origin) {
           await page.screenshot({path:path.join(process.env.CHECK_IMAGES, name+'-'+width+'.png'),fullPage:true})
         }
       }
+    }
+    for(const lang of ['en','ru']){
+      const root=base+(lang==='en'?'en/':'')
+      await page.goto(root)
+      await page.locator('footer [href="support/"]').click()
+      await page.waitForURL(root+'support/')
+      await sizes('support-'+lang)
+      const addr='devfeedbackmail@gmail.com'
+      assert.equal(await page.locator('.email').getAttribute('href'),'mailto:'+addr)
+      await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.copied=text}}}))
+      await page.locator('.copy').click()
+      assert.equal(await page.evaluate(()=>window.copied),addr)
+      await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:null}))
+      await page.locator('.copy').click()
+      assert.equal(await page.evaluate(()=>getSelection().toString()),addr)
+      await page.locator('summary').nth(1).click()
+      await page.locator('details[open] a').click()
+      await page.waitForURL(root+'status/')
+      assert.equal(await page.getAttribute('html','lang'),lang)
+      assert.ok(await page.locator('#check').isVisible())
     }
     await page.goto(base)
     await sizes('privacy-ru')
@@ -162,9 +182,13 @@ async function run(engine, origin) {
       const headers = await req.allHeaders()
       for (const name of ['authorization','cookie','referer']) assert.equal(headers[name],undefined)
     }
+    await page.goto(base+'en/status/')
+    await page.locator('#check').click()
+    await page.locator('[data-state="ok"]').waitFor()
+    assert.equal(await page.locator('#state').innerText(),'Server available')
     assert.deepEqual(await page.evaluate(()=>[localStorage.length, sessionStorage.length, document.cookie]),[0,0,''])
     assert.deepEqual(errors,[])
-    console.log(engine+' passed. 4 sizes, 4 profile links, '+invalid.length+' invalid links, 7 server checks.')
+    console.log(engine+' passed. 4 sizes, 4 profile links, '+invalid.length+' invalid links, 8 server checks, 2 support pages.')
   } finally { await browser.close() }
 }
 

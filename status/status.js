@@ -1,5 +1,6 @@
 'use strict'
 
+const t = (en, ru) => document.documentElement.lang === 'en' ? en : ru
 const panel = document.getElementById('health')
 const state = document.getElementById('state')
 const detail = document.getElementById('detail')
@@ -14,8 +15,8 @@ function show(kind, title, message) {
 check.addEventListener('click', async () => {
   if (check.disabled) return
   check.disabled = true
-  check.textContent = 'Проверяем…'
-  show('pending', 'Проверяем соединение', 'Ждём ответа от сервера Luma.')
+  check.textContent = t('Checking…','Проверяем…')
+  show('pending', t('Checking connection','Проверяем соединение'), t('Waiting for Luma to respond.','Ждём ответа от сервера Luma.'))
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), 8000)
   const start = performance.now()
@@ -25,28 +26,28 @@ check.addEventListener('click', async () => {
       referrerPolicy: 'no-referrer', redirect: 'error', signal: controller.signal
     })
     if (!response.ok) {
-      show('error', 'Сервер вернул ошибку', 'Попробуйте ещё раз через минуту.')
+      show('error', t('The server returned an error','Сервер вернул ошибку'), t('Try again in a minute.','Попробуйте ещё раз через минуту.'))
       return
     }
     const result = await response.json()
     if (result?.ok !== true) {
-      show('error', 'Сервис не подтвердил готовность', 'Попробуйте ещё раз через минуту.')
+      show('error', t('Service not ready','Сервис не подтвердил готовность'), t('Try again in a minute.','Попробуйте ещё раз через минуту.'))
       return
     }
     const elapsed = Math.round(performance.now() - start)
-    const time = new Date().toLocaleTimeString('ru-RU')
-    show('ok', 'Сервер доступен', 'Ответ за ' + elapsed + ' мс · ' + time)
+    const time = new Date().toLocaleTimeString(t('en-US','ru-RU'))
+    show('ok', t('Server available','Сервер доступен'), t('Response in ','Ответ за ') + elapsed + t(' ms · ',' мс · ') + time)
   } catch (err) {
     if (controller.signal.aborted) {
-      show('error', 'Сервер не ответил за 8 секунд', 'Повторите проверку чуть позже.')
+      show('error', t('No response after 8 seconds','Сервер не ответил за 8 секунд'), t('Try again in a moment.','Повторите проверку чуть позже.'))
     } else if (err instanceof SyntaxError) {
-      show('error', 'Не удалось прочитать ответ', 'Повторите проверку чуть позже.')
+      show('error', t('Could not read the response','Не удалось прочитать ответ'), t('Try again in a moment.','Повторите проверку чуть позже.'))
     } else {
-      show('error', 'Нет соединения с сервером', 'Проверьте доступ к интернету и попробуйте снова.')
+      show('error', t('No connection to the server','Нет соединения с сервером'), t('Check your internet connection and try again.','Проверьте доступ к интернету и попробуйте снова.'))
     }
   } finally {
     clearTimeout(timeout)
-    check.textContent = 'Проверить снова'
+    check.textContent = t('Check again','Проверить снова')
     check.disabled = false
   }
 })
