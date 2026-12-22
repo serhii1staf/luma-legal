@@ -7,7 +7,7 @@ const http = require('node:http')
 const playwright = require('playwright')
 
 const health = 'https://luma-pocket-social.odi44972.workers.dev/health'
-const files = ['index.html', 'en/index.html', 'support/index.html', 'en/support/index.html', 'support/support.css', 'support/support.js', 'en/status/index.html', 'open/index.html', 'open/open.js', 'status/index.html', 'status/status.js', 'service.css']
+const files = ['index.html', 'en/index.html', 'support/index.html', 'en/support/index.html', 'support/support.css', 'support/support.js', 'en/status/index.html', 'open/index.html', 'open/open.js', 'open/share.js', 'open/share.css', 'status/index.html', 'status/status.js', 'service.css']
 const mime = {html:'text/html', css:'text/css', js:'text/javascript'}
 const server = http.createServer((req, res) => {
   const file = req.url.replace(/^\/luma-legal\//,'').replace(/(^|\/)$/, '$1index.html')
@@ -123,10 +123,27 @@ async function run(engine, origin) {
     assert.equal(await launch.getAttribute('href'), null)
     await sizes('lookup')
     await page.locator('#handle').fill('@Ex_001')
-    await page.locator('button').click()
+    await page.locator('#lookup button').click()
     await launch.waitFor()
     assert.equal(page.url(),base+'open/#@Ex_001')
     assert.equal(await launch.getAttribute('href'),'lumapocket://username/ex_001')
+    await page.evaluate(() => {
+      Object.defineProperty(navigator,'clipboard',{configurable:true,value:{
+        writeText:async text=>{window.linkCopy=text}
+      }})
+    })
+    await page.locator('#qr-copy').click()
+    assert.equal(await page.evaluate(()=>window.linkCopy),'https://serhii1staf.github.io/luma-legal/open/#@ex_001')
+    assert.equal(await page.locator('#qr-status').textContent(),'Ссылка скопирована')
+    assert.equal(await page.locator('#qr-code').evaluate(canvas=>canvas.width>=1024&&canvas.width===canvas.height),true)
+    const [file] = await Promise.all([page.waitForEvent('download'),page.locator('#qr-save').click()])
+    assert.equal(file.suggestedFilename(),'Luma-QR.png')
+    const bytes = fs.readFileSync(await file.path())
+    assert.equal(bytes.subarray(1,4).toString(),'PNG')
+    await page.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw new Error('blocked')}})
+    await page.locator('#qr-copy').click()
+    assert.equal(await page.locator('#qr-address').evaluate(f=>!f.hidden&&f.selectionStart===0&&f.selectionEnd===f.value.length),true)
+    assert.equal(await page.locator('#qr-status').textContent(),'Скопируйте выделенный адрес')
     const valid = [
       ['@000','username/000'],['@'+'W'.repeat(30),'username/'+'w'.repeat(30)],
       ['p/123','profile/123'],['p/9007199254740991','profile/9007199254740991']
@@ -143,12 +160,16 @@ async function run(engine, origin) {
     for (const [fragment,target] of valid) {
       await change(fragment)
       assert.equal(await launch.getAttribute('href'),'lumapocket://'+target)
+      assert.equal(await page.locator('#qr-address').inputValue(),'https://serhii1staf.github.io/luma-legal/open/#'+fragment.toLowerCase())
+      assert.equal(await page.locator('#qr-status').textContent(),'')
       if (fragment.length===31) await sizes('profile')
     }
     for (const fragment of invalid) {
       await change(fragment)
       assert.equal(await launch.getAttribute('href'),null,fragment)
       assert.ok(await launch.isHidden())
+      assert.ok(await page.locator('#qr-code').isHidden())
+      assert.equal(await page.locator('#qr-address').inputValue(),'')
     }
     assert.equal(healthRequests.length,0)
     // Exercise a fresh document as well as same-page fragment changes.

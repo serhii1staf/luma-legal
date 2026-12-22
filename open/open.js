@@ -22,6 +22,27 @@ const error = document.getElementById('error')
 const profile = document.getElementById('profile')
 const title = document.getElementById('title')
 const launch = document.getElementById('launch')
+const english = !/^ru(?:-|$)/i.test(navigator.language || 'ru')
+const promptTitle = english ? 'Open profile' : 'Открыть профиль'
+if (english) {
+  document.documentElement.lang = 'en'
+  const home = document.querySelector('.brand'), status = document.querySelector('.more')
+  home.href = '../en/'
+  home.setAttribute('aria-label', 'Luma home')
+  status.href = '../en/status/'
+  status.textContent = 'Service status'
+  document.querySelector('label').textContent = 'Enter a username with @ or a profile number like p/123.'
+  error.textContent = 'Use 3–30 letters (a–z), digits or underscores after @. Numbers after p/ cannot start with zero.'
+  lookup.querySelector('button').textContent = 'Continue'
+  lookup.querySelector('.hint').textContent = 'This device checks the format locally.'
+  launch.textContent = 'Open in Luma'
+  document.querySelector('nav').setAttribute('aria-label', 'Documents')
+  const [privacy, terms] = document.querySelectorAll('nav a')
+  privacy.href = '../en/#privacy'
+  privacy.textContent = 'Privacy'
+  terms.href = '../en/#terms'
+  terms.textContent = 'Terms'
+}
 
 function showError(invalid) {
   error.hidden = !invalid
@@ -35,7 +56,9 @@ function render() {
   handle.value = ''
   profile.hidden = !target
   lookup.hidden = !!target
-  title.textContent = target ? target.title : 'Открыть профиль'
+  document.getElementById('person').hidden = !!target
+  title.textContent = target ? target.title : promptTitle
+  document.title = title.textContent + ' · Luma'
   showError(!!fragment && !target)
   if (target) launch.href = target.href
 }

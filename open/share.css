@@ -1,0 +1,11 @@
+#qr-code{display:block;width:min(188px,100%);height:auto;border-radius:20px;margin:0 auto 22px;image-rendering:pixelated;background:#fff}
+.qr-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.qr-actions button{display:flex;flex:1 0 min(138px,100%);align-items:center;justify-content:center;gap:7px;padding:12px 10px;background:#29292c;border:none;box-shadow:inset 0 1px 0 #ffffff0e;border-radius:28px;color:white;cursor:pointer;min-height:48px;font:inherit;font-size:14px;font-weight:550}
+.qr-actions button:hover{background:#353539}
+.qr-actions button:active{background:#47474b}
+.qr-actions svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#qr-address{margin-top:10px;font-size:16px}
+#qr-status{font-size:14px;color:#c3e3ff}
+#qr-status:not(:empty){margin-top:14px}
+#profile-hint{max-width:35ch;margin-inline:auto}
+@media(max-width:360px){.qr-actions button{flex-basis:110px;flex-direction:column;gap:6px;font-size:13px;border-radius:18px}}
