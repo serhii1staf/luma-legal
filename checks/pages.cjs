@@ -1,0 +1,157 @@
+// node checks/pages.cjs with Playwright and its browser engines installed.
+// Serve only local fixtures at a GitHub Pages project path. No live API calls.
+const {strict: assert} = require('node:assert')
+const fs = require('node:fs')
+const path = require('node:path')
+const http = require('node:http')
+const playwright = require('playwright')
+
+const health = 'https://luma-pocket-social.odi44972.workers.dev/health'
+const files = ['index.html', 'open/index.html', 'open/open.js', 'status/index.html', 'status/status.js', 'service.css']
+const mime = {html:'text/html', css:'text/css', js:'text/javascript'}
+const server = http.createServer((req, res) => {
+  const file = req.url.replace(/^\/luma-legal\//,'').replace(/(^|\/)$/, '$1index.html')
+  if (!files.includes(file)) return res.writeHead(404).end()
+  res.writeHead(200, {'Content-Type':mime[file.split('.').pop()]+'; charset=utf-8'})
+  res.end(fs.readFileSync(path.join(__dirname, '..', file)))
+})
+
+async function run(engine, origin) {
+  const base = origin+'/luma-legal/'
+  const browser = await playwright[engine].launch()
+  try {
+    const page = await browser.newPage({locale:'ru-RU', serviceWorkers:'block', reducedMotion:'reduce'})
+    const errors = [], requests = [], healthRequests = []
+    let mode = 'ok', pending
+    page.setDefaultTimeout(5000)
+    page.on('pageerror', err => errors.push(err.message))
+    page.on('console', msg => {
+      if (/Content.Security.Policy|violates the following|Refused to/i.test(msg.text())) errors.push(msg.text())
+    })
+    await page.route('**/*', async route => {
+      const req = route.request()
+      if (req.url() === health) {
+        healthRequests.push(req)
+        if (mode === 'timeout') {
+          pending = route
+          return
+        }
+        if (mode === 'offline') return route.abort()
+        const payloads = {ok:'{"ok":true}', wrong:'{"ok":"true"}', invalid:'<html>'}
+        return route.fulfill({status:mode === 'http' ? 503 : 200,
+          headers:{'access-control-allow-origin':origin,'content-type':'application/json'},
+          body:payloads[mode] || payloads.ok})
+      }
+      requests.push(req.url())
+      if (req.url().startsWith(base)) return route.continue()
+      errors.push(req.url())
+      return route.abort()
+    })
+    await page.addInitScript(() => {
+      const original = window.fetch
+      window.fetch = (url, options) => {
+        window.checkOptions = {method:options.method, credentials:options.credentials,
+          referrerPolicy:options.referrerPolicy, cache:options.cache, redirect:options.redirect}
+        return original(url, options)
+      }
+    })
+    async function sizes(name) {
+      for (const [width,height] of [[320,568],[390,844],[844,390],[1440,900]]) {
+        await page.setViewportSize({width,height})
+        const bounds = await page.evaluate(() => ({
+          width:document.documentElement.scrollWidth,
+          controls:[...document.querySelectorAll('.panel a, .panel input, .panel button')]
+            .map(n => n.getBoundingClientRect()).filter(r => r.width)
+            .every(r => r.left>=0 && r.right<=innerWidth && r.height>=44)
+        }))
+        assert.ok(bounds.width<=width && bounds.controls, engine+' '+name+' '+width)
+        if (process.env.CHECK_IMAGES && engine==='chromium' && (width===320 || width===1440)) {
+          await page.screenshot({path:path.join(process.env.CHECK_IMAGES, name+'-'+width+'.png'),fullPage:true})
+        }
+      }
+    }
+    await page.goto(base)
+    await page.getByText('Состояние сервисов',{exact:true}).click()
+    await page.waitForURL(base+'status/')
+    await sizes('status')
+    await page.locator('.more').click()
+    await page.waitForURL(base+'open/')
+    const launch = page.locator('#launch')
+    assert.equal(await launch.getAttribute('href'), null)
+    await sizes('lookup')
+    await page.locator('#handle').fill('@Ex_001')
+    await page.locator('button').click()
+    await launch.waitFor()
+    assert.equal(page.url(),base+'open/#@Ex_001')
+    assert.equal(await launch.getAttribute('href'),'lumapocket://username/ex_001')
+    const valid = [
+      ['@000','username/000'],['@'+'W'.repeat(30),'username/'+'w'.repeat(30)],
+      ['p/123','profile/123'],['p/9007199254740991','profile/9007199254740991']
+    ]
+    const invalid = ['p/0','p/-1','p/0123','p/1.0','p/9007199254740992','@aa','@abc/foo',
+      '@abc?x','@привет','@'+'a'.repeat(31),'%40abc','@abc%2Fdef','@abc#foo','@abc%0A',
+      'https://example.org','javascript:alert(1)','lumapocket://profile/123','']
+    async function change(fragment) {
+      await page.evaluate(value => new Promise(resolve => {
+        window.addEventListener('hashchange', () => resolve(), {once:true})
+        location.hash = value
+      }),fragment)
+    }
+    for (const [fragment,target] of valid) {
+      await change(fragment)
+      assert.equal(await launch.getAttribute('href'),'lumapocket://'+target)
+      if (fragment.length===31) await sizes('profile')
+    }
+    for (const fragment of invalid) {
+      await change(fragment)
+      assert.equal(await launch.getAttribute('href'),null,fragment)
+      assert.ok(await launch.isHidden())
+    }
+    assert.equal(healthRequests.length,0)
+    // Exercise a fresh document as well as same-page fragment changes.
+    await page.goto(base)
+    await page.goto(base+'open/#@Secret_1')
+    await launch.waitFor()
+    assert.equal(await launch.getAttribute('href'),'lumapocket://username/secret_1')
+    await page.locator('.more').click()
+    await page.waitForURL(base+'status/')
+    assert.ok(requests.every(url=>!url.includes('#')&&!url.includes('?')&&!url.toLowerCase().includes('secret')))
+    assert.equal(healthRequests.length,0)
+    for (mode of ['ok','wrong','invalid','http','offline','timeout','ok']) {
+      const before = healthRequests.length
+      const check = page.locator('#check')
+      await check.click()
+      if (mode==='timeout') {
+        assert.ok(await check.isDisabled())
+        await check.evaluate(node => node.click())
+      }
+      await page.locator(mode==='ok'?'[data-state="ok"]':'[data-state="error"]').waitFor({timeout:11000})
+      if (mode==='timeout') {
+        assert.match(await page.locator('#state').innerText(), /8 секунд/)
+        await pending.abort().catch(()=>{})
+      }
+      assert.ok(await check.isEnabled())
+      assert.equal(healthRequests.length, before+1)
+      assert.deepEqual(await page.evaluate(()=>window.checkOptions),
+        {method:'GET',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error'})
+      const req = healthRequests.at(-1)
+      assert.equal(req.method(),'GET')
+      const headers = await req.allHeaders()
+      for (const name of ['authorization','cookie','referer']) assert.equal(headers[name],undefined)
+    }
+    assert.deepEqual(await page.evaluate(()=>[localStorage.length, sessionStorage.length, document.cookie]),[0,0,''])
+    assert.deepEqual(errors,[])
+    console.log(engine+' passed. 4 sizes, 4 profile links, '+invalid.length+' invalid links, 7 server checks.')
+  } finally { await browser.close() }
+}
+
+server.listen(0,'127.0.0.1',async () => {
+  try {
+    const origin = 'http://127.0.0.1:'+server.address().port
+    const results = await Promise.allSettled(['chromium','webkit','firefox'].map(engine => run(engine,origin)))
+    for (const result of results) if (result.status==='rejected') {
+      process.exitCode = 1
+      console.error(result.reason)
+    }
+  } finally { server.close() }
+})

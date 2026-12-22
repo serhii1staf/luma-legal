@@ -43,7 +43,7 @@ li::marker{color:#78787d}
 .card:last-child:nth-child(odd),#data+.sub+.grid>.card:nth-child(3){grid-column:1/-1}
 .note{border:1px solid #333334;background:#0b0b0c}
 .note b{color:#fff}
-footer.wrap{border-top:1px solid var(--line);padding-block:24px}
+footer.wrap{border-top:1px solid var(--line);padding-block:24px;flex-wrap:wrap}
 footer a{text-decoration:underline;text-underline-offset:4px}
 details{display:none}
 @media(max-width:970px){.grid{grid-template-columns:1fr}.layout{grid-template-columns:226px minmax(0,1fr)}.wrap{padding-inline:26px}}
@@ -148,7 +148,7 @@ details{display:none}
 </div>
 </main>
 </div>
-<footer class="wrap"><span>© 2026 Luma</span><a href="#top">К началу</a></footer>
+<footer class="wrap"><span>© 2026 Luma</span><a href="status/">Состояние сервисов</a><a href="#top">К началу</a></footer>
 <script>
 const menu=document.querySelector('details')
 const sections=[...document.querySelectorAll('main h2')]

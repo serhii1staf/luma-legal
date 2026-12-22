@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src https://luma-pocket-social.odi44972.workers.dev/health; base-uri 'none'; form-action 'none'">
+<title>Состояние сервисов · Luma</title>
+<meta name="description" content="Проверьте, доступен ли сервер Luma с вашего устройства.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../service.css">
+<script src="./status.js" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="../" aria-label="Luma, главная">Luma</a>
+<a class="more" href="../open/">Открыть профиль</a>
+</div></header>
+<main>
+<section class="panel" aria-labelledby="title">
+<div class="mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M3 21h8l5-13 7 24 5-15 3 4h6"/></svg></div>
+<h1 id="title">Состояние сервисов</h1>
+<noscript><p class="hint">Включите JavaScript для проверки соединения.</p></noscript>
+<div id="health" hidden>
+<div class="result" role="status" aria-live="polite" aria-atomic="true">
+<span class="dot" aria-hidden="true"></span>
+<div><strong id="state">Сервер Luma</strong><p id="detail">Проверьте соединение с этого устройства.</p></div>
+</div>
+<button type="button" class="primary" id="check">Проверить соединение</button>
+<p class="hint">Вход в аккаунт не нужен. Проверка показывает только доступность сервера.</p>
+</div>
+</section>
+</main>
+<footer class="wrap"><span>© 2026 Luma</span>
+<nav aria-label="Документы"><a href="../#privacy">Конфиденциальность</a><a href="../#terms">Условия</a></nav>
+</footer>
+</body>
+</html>
