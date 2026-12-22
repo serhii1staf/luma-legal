@@ -7,7 +7,7 @@ const http = require('node:http')
 const playwright = require('playwright')
 
 const health = 'https://luma-pocket-social.odi44972.workers.dev/health'
-const files = ['index.html', 'open/index.html', 'open/open.js', 'status/index.html', 'status/status.js', 'service.css']
+const files = ['index.html', 'en/index.html', 'open/index.html', 'open/open.js', 'status/index.html', 'status/status.js', 'service.css']
 const mime = {html:'text/html', css:'text/css', js:'text/javascript'}
 const server = http.createServer((req, res) => {
   const file = req.url.replace(/^\/luma-legal\//,'').replace(/(^|\/)$/, '$1index.html')
@@ -60,7 +60,7 @@ async function run(engine, origin) {
         await page.setViewportSize({width,height})
         const bounds = await page.evaluate(() => ({
           width:document.documentElement.scrollWidth,
-          controls:[...document.querySelectorAll('.panel a, .panel input, .panel button')]
+          controls:[...document.querySelectorAll('.panel a, .panel input, .panel button, .locale')]
             .map(n => n.getBoundingClientRect()).filter(r => r.width)
             .every(r => r.left>=0 && r.right<=innerWidth && r.height>=44)
         }))
@@ -71,6 +71,29 @@ async function run(engine, origin) {
       }
     }
     await page.goto(base)
+    await sizes('privacy-ru')
+    assert.match(await page.locator('main').innerText(),/Expo и Apple/)
+    await page.locator('.locale').click()
+    await page.waitForURL(base+'en/#privacy')
+    assert.equal(await page.getAttribute('html','lang'),'en')
+    assert.match(await page.locator('main').innerText(),/Expo and Apple/)
+    await sizes('privacy-en')
+    await page.locator('aside [href="#storage"]').click()
+    await page.waitForFunction(()=>document.querySelector('.locale').href.endsWith('/#storage'))
+    await page.locator('.locale').click()
+    await page.waitForURL(base+'#storage')
+    await page.setViewportSize({width:320,height:568})
+    await page.emulateMedia({reducedMotion:'no-preference'})
+    await page.locator('summary').click()
+    await page.locator('details [href="#terms"]').click()
+    await page.locator('.locale').click()
+    await page.waitForURL(base+'en/#terms')
+    await page.emulateMedia({reducedMotion:'reduce'})
+    await page.keyboard.press('Home')
+    await page.waitForFunction(()=>document.querySelector('.locale').href.endsWith('/#privacy'))
+    await page.locator('.locale').click()
+    await page.waitForURL(base+'#privacy')
+    assert.equal(await page.getAttribute('html','lang'),'ru')
     await page.getByText('Состояние сервисов',{exact:true}).click()
     await page.waitForURL(base+'status/')
     await sizes('status')

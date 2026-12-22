@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Luma · Privacy and terms</title>
+<meta name="description" content="How Luma handles your account, photos, chats and notifications, and the terms of using the app.">
+<meta name="referrer" content="no-referrer">
+<link rel="alternate" hreflang="ru" href="../">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#29292b;--muted:#b3b3b9;--offset:100px}
+body{margin:0;background:#000;color:#fafafa;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover{color:#fff}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.wrap{max-width:1176px;padding-inline:40px;margin:auto}
+header{position:sticky;top:0;z-index:2;background:#000;border-bottom:1px solid var(--line)}
+header .wrap,footer{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:16px}
+.locale{display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;border:1px solid #37373a;border-radius:22px;min-height:44px;font-size:14px;margin-left:auto}
+header .date{margin-left:8px}
+.card a{text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+@media(max-width:365px){header .wrap{gap:10px}.locale{padding:6px 10px}}
+.brand{font-weight:650;letter-spacing:-1.1px;font-size:26px;display:flex;align-items:center;gap:9px}
+.brand:before{content:"";width:25px;height:25px;border-radius:50%;box-shadow:inset 7px -4px 0 white;transform:rotate(-12deg)}
+.date,footer{font-size:14px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:256px minmax(0,1fr);gap:clamp(36px,5vw,90px);padding-block:60px}
+aside{align-self:start;position:sticky;top:calc(var(--offset) + 40px)}
+h1{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:550;color:#99999f;margin:0 0 18px 15px}
+nav{display:grid;gap:4px}
+nav a{padding:11px 15px;border-radius:12px;color:var(--muted);font-size:15px;line-height:1.4}
+nav a[aria-current]{background:#202022;color:#fff;font-weight:550}
+nav a:hover{background:#161617}
+main{min-width:0}
+h2,h3,p,ul{margin:0}
+h2{scroll-margin-top:var(--offset);font-size:clamp(32px,3.25vw,46px);letter-spacing:-.045em;font-weight:630;line-height:1.14;margin-bottom:16px;text-wrap:balance}
+h2:first-child{font-size:clamp(34px,4vw,54px)}
+h2:not(:first-child){margin-top:56px}
+.sub{font-size:18px;color:var(--muted);max-width:64ch;line-height:1.5;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.card{border-radius:22px;background:#141415;padding:26px;min-width:0;color:#c6c6ca;overflow-wrap:anywhere}
+h3{font-size:21px;color:white;line-height:1.22;letter-spacing:-.025em;margin-bottom:14px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.tag{font-size:12px;letter-spacing:0;font-weight:500;font-style:normal;background:#29292b;color:#ddd;padding:5px 9px;border-radius:20px}
+ul{padding-left:19px}
+li+li{margin-top:8px}
+li::marker{color:#78787d}
+.card:last-child:nth-child(odd),#data+.sub+.grid>.card:nth-child(3){grid-column:1/-1}
+.note{border:1px solid #333334;background:#0b0b0c}
+.note b{color:#fff}
+footer.wrap{border-top:1px solid var(--line);padding-block:24px;flex-wrap:wrap}
+footer a{text-decoration:underline;text-underline-offset:4px}
+details{display:none}
+@media(max-width:970px){.grid{grid-template-columns:1fr}.layout{grid-template-columns:226px minmax(0,1fr)}.wrap{padding-inline:26px}}
+@media(max-width:780px){
+ :root{--offset:84px}
+ header .wrap{min-height:62px}
+ .layout{display:block;padding-block:30px}
+ aside{display:none}
+ details{display:block}
+ summary{cursor:pointer;list-style:none;padding:10px 0;font-size:15px}
+ summary::-webkit-details-marker{display:none}
+ summary:after{content:"";display:inline-block;width:7px;height:7px;margin:0 3px 3px 10px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+ details[open] summary:after{transform:rotate(225deg);margin-bottom:0}
+ details nav{position:absolute;left:0;right:0;top:100%;padding:8px 16px 18px;background:#000;border-bottom:1px solid var(--line);max-height:calc(100dvh - 64px);overflow:auto}
+ .wrap{padding-inline:clamp(16px,5vw,32px)}
+ .date{display:none}
+ main:before{content:attr(data-date);display:block;font-size:13px;color:#a4a4aa;margin-bottom:12px}
+ h2,h2:first-child{font-size:clamp(22px,7.45vw,40px);letter-spacing:-.04em;overflow-wrap:anywhere}
+ h2:not(:first-child){margin-top:38px}
+ .sub{font-size:16px;margin-bottom:18px}
+ .card{padding:20px;border-radius:18px;font-size:15px}
+ .grid{gap:12px;margin-top:18px}
+ h3{font-size:19px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<a href="#top" class="brand" aria-label="Luma, back to top">Luma</a>
+<span class="date">Beta · Updated December 22, 2026</span>
+<a href="../" class="locale" hreflang="ru" lang="ru">Русский</a>
+<details><summary>Sections</summary><nav aria-label="Sections"><a href="#privacy">Privacy</a>
+<a href="#data">Data we use</a>
+<a href="#permissions">Permissions</a>
+<a href="#storage">Storage and services</a>
+<a href="#rights">Your choices</a>
+<a href="#terms">Terms of use</a></nav></details>
+</div></header>
+<div class="wrap layout">
+<aside><h1>Documents</h1><nav aria-label="Sections"><a href="#privacy">Privacy</a>
+<a href="#data">Data we use</a>
+<a href="#permissions">Permissions</a>
+<a href="#storage">Storage and services</a>
+<a href="#rights">Your choices</a>
+<a href="#terms">Terms of use</a></nav></aside>
+<main data-date="Beta · Updated December 22, 2026">
+<h2 id="privacy">Privacy</h2>
+<p class="sub">Luma is a social app in beta. This page explains what happens to the information you share.</p>
+<div class="card note"><p><b>Before you post.</b> All signed-in members can see your profile and posts. Messages and posts are stored on Cloudflare servers without end-to-end encryption. Keep passwords and sensitive documents out of chats.</p></div>
+<h2 id="data">Data we use</h2>
+<p class="sub">Your account connects your profile, conversations and posts across devices.</p>
+<div class="grid">
+<div class="card"><h3>Account<em class="tag">required</em></h3><ul><li>Username and display name.</li><li>The server saves a salted password hash using PBKDF2 with 100,000 iterations. It discards the password itself.</li><li>A sign-in session with an expiry date.</li></ul></div>
+<div class="card"><h3>Profile<em class="tag">optional</em></h3><ul><li>You can add a profile photo and a bio.</li><li>Other members can see your profile when they sign in.</li></ul></div>
+<div class="card"><h3>Chats and posts</h3><ul><li>Messages, photos, albums, captions, reactions and forwards.</li><li>The server keeps a record of changes, including earlier versions of edited messages and posts.</li><li>Media files up to 8 MB have long, random addresses. Anyone with a file link can open it.</li></ul></div>
+<div class="card"><h3>Luma assistant</h3><p>If you agree to use the assistant, Luma sends up to eight recent turns of that conversation to Cloudflare Workers AI. These can include quoted text and photo captions. The service owner also tests NVIDIA on their own account. The assistant cannot read your other chats or change your account settings.</p></div>
+<div class="card"><h3>Reports and blocks</h3><p>When you report a member or post, the server stores the report and your reason. It also stores your list of blocked members.</p></div>
+<div class="card"><h3>Performance</h3><p>Luma can send numerical frame timings, interface delays and the build number to diagnose slow screens. These records exclude messages, photos and account identifiers. The server removes records older than seven days whenever it receives or reads performance data. The log holds up to 500 batches.</p></div>
+<div class="card"><h3>Sign-in attempts</h3><p>To limit repeated attempts, the server temporarily stores a hash of the IP address and the number of attempts.</p></div>
+<div class="card"><h3>Link previews</h3><p>If you paste an HTTPS link, your phone may request a preview from the website before you send your message. Incoming links load a preview when you tap them. The phone keeps up to 80 previews for up to seven days.</p></div>
+</div>
+<h2 id="permissions">Permissions</h2>
+<p class="sub">You can change permissions in iPhone Settings at any time.</p>
+<div class="grid">
+<div class="card"><h3>Photos</h3><p>Open the gallery to attach an image. You can allow access to selected photos only. Saving your profile QR code uses a separate permission to add an image to Photos.</p></div>
+<div class="card"><h3>Notifications</h3><p>Turn these on separately for each iPhone. The server links a delivery token to your session and language. Expo and Apple deliver a generic alert without sender names, message text or photos. You can test alerts or turn them off in Luma. The server removes the registration when it receives your request to disable notifications or sign out.</p></div>
+<div class="card"><h3>Dictation</h3><p>Hold the microphone button to dictate a draft with Apple’s speech recognition service. Luma does not save the audio or send it to Luma’s servers.</p></div>
+<div class="card"><h3>Camera, location and contacts</h3><p>Luma does not use your camera, location or address book. The app contains no ads or advertising trackers.</p></div>
+</div>
+<h2 id="storage">Storage and services</h2>
+<div class="grid">
+<div class="card"><h3>Server</h3><p>Cloudflare Workers and Durable Objects store accounts, messages, posts and media. HTTPS protects data in transit. The server can access the content.</p></div>
+<div class="card"><h3>Your phone</h3><p>Cached chats, drafts and photos can remain on the device after you sign out. You can clear the image cache in Luma’s settings.</p></div>
+<div class="card"><h3>Personal sync</h3><p>If you connect your own Cloudflare storage in sync settings, its key allows access to the entire copy. Keep that key private.</p></div>
+<div class="card"><h3>Other services</h3><p>Cloudflare hosts the primary links. Expo supplies app updates. Expo and Apple deliver notifications if you enable them. Backup pages on GitHub Pages open links in Luma without storing copies of accounts or chats. We do not sell data or share it with advertisers.</p></div>
+</div>
+<h2 id="rights">Your choices</h2>
+<div class="card"><ul><li>You can edit your profile and delete your posts in Luma.</li><li>You can ask the developer for a copy of your data or for deletion of your account and associated server data.</li><li>Password recovery is not yet available. Contact the developer for help.</li></ul></div>
+<h2 id="terms">Terms of use</h2>
+<p class="sub">Luma is in beta. Using the app means agreeing to these rules.</p>
+<div class="grid">
+<div class="card"><h3>What you can share</h3><p>Post your own photos and writing, talk to other members and share posts.</p></div>
+<div class="card"><h3>What we prohibit</h3><ul><li>Spam and bulk messages.</li><li>Impersonation, harassment and threats.</li><li>Illegal content or sharing someone else’s material without permission.</li><li>Attempts to access other accounts or disrupt the service.</li></ul></div>
+<div class="card"><h3>Moderation</h3><p>Report a member or post from within the app. We may hide posts or restrict or freeze accounts for violations.</p></div>
+<div class="card"><h3>Beta availability</h3><p>Features may change, stop working or disappear. Keep a separate copy of anything important in case data is lost.</p></div>
+<div class="card"><h3>Changes</h3><p>We may update these terms. The date at the top shows when they last changed.</p></div>
+</div></main></div>
+<footer class="wrap"><span>© 2026 Luma</span><a href="../status/">Service status</a><a href="#top">Back to top</a></footer>
+<script>
+const menu=document.querySelector('details')
+const sections=[...document.querySelectorAll('main h2')]
+const links=document.querySelectorAll('nav a')
+document.addEventListener('click',e=>{if(!e.target.closest('summary'))menu.open=false})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})
+let current
+const locale=document.querySelector(".locale")
+const alternate=locale.getAttribute("href")
+// Hold the selected section during smooth anchor navigation and focus changes.
+let target=sections.find(h=>'#'+h.id===location.hash)
+function selectAnchor(hash){
+ target=sections.find(h=>'#'+h.id===hash)
+ highlight()
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]')
+ if(a && !e.defaultPrevented && !e.metaKey && !e.ctrlKey)selectAnchor(a.hash)
+})
+addEventListener('hashchange',()=>selectAnchor(location.hash))
+function resumeTracking(){target=undefined}
+for(const type of ['wheel','touchmove'])addEventListener(type,resumeTracking,{passive:true})
+addEventListener('pointerdown',e=>{if(e.clientX>=document.documentElement.clientWidth)resumeTracking()})
+addEventListener('keydown',e=>{
+ if(['PageUp','PageDown','Home','End','ArrowDown','ArrowUp',' '].includes(e.key))resumeTracking()
+})
+function highlight(){
+ const limit=document.querySelector('header').offsetHeight+48
+ const section=target||sections.filter(h=>h.getBoundingClientRect().top<=limit).pop()||sections[0]
+ if(section===current)return
+ current=section
+ locale.href=alternate+"#"+current.id
+ for(const a of links){
+  if(a.hash==='#'+current.id)a.setAttribute('aria-current','location')
+  else a.removeAttribute('aria-current')
+ }
+}
+addEventListener('scroll',highlight,{passive:true})
+addEventListener('resize',highlight)
+highlight()
+</script>
+</body>
+</html>

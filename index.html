@@ -7,9 +7,11 @@
 <meta name="theme-color" content="#000000">
 <title>Luma — конфиденциальность и условия</title>
 <meta name="description" content="Какие данные собирает Luma, где они хранятся и правила использования приложения.">
+<meta name="referrer" content="no-referrer">
+<link rel="alternate" hreflang="en" href="en/">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--line:#29292b;--muted:#b3b3b9;--offset:100px;scroll-padding-top:var(--offset)}
+:root{color-scheme:dark;--line:#29292b;--muted:#b3b3b9;--offset:100px}
 body{margin:0;background:#000;color:#fafafa;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 a:hover,button:hover{color:#fff}
@@ -17,6 +19,10 @@ a:hover,button:hover{color:#fff}
 .wrap{max-width:1176px;padding-inline:40px;margin:auto}
 header{position:sticky;top:0;z-index:2;background:#000;border-bottom:1px solid var(--line)}
 header .wrap,footer{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:16px}
+.locale{display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;border:1px solid #37373a;border-radius:22px;min-height:44px;font-size:14px;margin-left:auto}
+header .date{margin-left:8px}
+.card a{text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+@media(max-width:365px){header .wrap{gap:10px}.locale{padding:6px 10px}}
 .brand{font-weight:650;letter-spacing:-1.1px;font-size:26px;display:flex;align-items:center;gap:9px}
 .brand:before{content:"";width:25px;height:25px;border-radius:50%;box-shadow:inset 7px -4px 0 white;transform:rotate(-12deg)}
 .date,footer{font-size:14px;color:var(--muted)}
@@ -29,7 +35,7 @@ nav a[aria-current]{background:#202022;color:#fff;font-weight:550}
 nav a:hover{background:#161617}
 main{min-width:0}
 h2,h3,p,ul{margin:0}
-h2{font-size:clamp(32px,3.25vw,46px);letter-spacing:-.045em;font-weight:630;line-height:1.14;margin-bottom:16px;text-wrap:balance}
+h2{scroll-margin-top:var(--offset);font-size:clamp(32px,3.25vw,46px);letter-spacing:-.045em;font-weight:630;line-height:1.14;margin-bottom:16px;text-wrap:balance}
 h2:first-child{font-size:clamp(34px,4vw,54px)}
 h2:not(:first-child){margin-top:56px}
 .sub{font-size:18px;color:var(--muted);max-width:64ch;line-height:1.5;margin-bottom:24px}
@@ -75,6 +81,7 @@ details{display:none}
 <header><div class="wrap">
 <a href="#top" class="brand" aria-label="Luma, к началу">Luma</a>
 <span class="date">Бета-версия · Обновлено 22 декабря 2026</span>
+<a href="en/" class="locale" hreflang="en" lang="en">English</a>
 <details><summary>Разделы</summary><nav aria-label="Разделы"><a href="#privacy">Конфиденциальность</a>
 <a href="#data">Сбор данных</a>
 <a href="#permissions">Разрешения</a>
@@ -98,17 +105,17 @@ details{display:none}
 <p class="sub">Только то, что нужно для работы аккаунта, переписки и ленты.</p>
 <div class="grid">
 <div class="card"><h3>Аккаунт<em class="tag">обязательно</em></h3>
-<ul><li>Username и отображаемое имя.</li><li>Пароль. Сервер хранит только его хеш (PBKDF2, 100 000 итераций) с солью, сам пароль не сохраняется.</li><li>Сессия входа с ограниченным сроком действия.</li></ul></div>
+<ul><li>Имя пользователя и отображаемое имя.</li><li>Пароль. Сервер хранит только его хеш (PBKDF2, 100 000 итераций) с солью, сам пароль не сохраняется.</li><li>Сессия входа с ограниченным сроком действия.</li></ul></div>
 <div class="card"><h3>Профиль<em class="tag">по желанию</em></h3>
 <ul><li>Фото профиля и текст «О себе».</li><li>Профиль виден всем зарегистрированным участникам.</li></ul></div>
 <div class="card"><h3>Сообщения и публикации</h3>
 <ul><li>Текст сообщений, фото, альбомы, подписи, реакции и пересылки.</li><li>Сервер хранит журнал изменений, включая прежние версии отредактированных сообщений и публикаций.</li><li>Фото и файлы до 8 МБ доступны по длинной случайной ссылке. Любой, у кого есть ссылка, может открыть файл.</li></ul></div>
 <div class="card"><h3>Ассистент Luma</h3>
-<p>Если вы пишете ассистенту, сообщения этого диалога отправляются в языковую модель Cloudflare Workers AI для ответа. Ассистент не видит другие ваши чаты и не имеет доступа к аккаунту.</p></div>
+<p>После вашего согласия Luma передаёт в Cloudflare Workers AI до восьми последних реплик этого диалога. В них могут входить цитаты и подписи к фото. Владелец сервиса также тестирует NVIDIA на своём аккаунте. Ассистент не получает остальную переписку или доступ к настройкам аккаунта.</p></div>
 <div class="card"><h3>Жалобы и блокировки</h3>
 <p>Если вы жалуетесь на участника или публикацию, мы храним жалобу и причину. Список заблокированных вами людей хранится на сервере.</p></div>
 <div class="card"><h3>Замеры плавности</h3>
-<p>Приложение может отправлять числовые замеры скорости кадров и задержек интерфейса вместе с номером сборки. В них нет текста, фото и идентификатора аккаунта. Замеры хранятся не дольше 7 дней.</p></div>
+<p>Приложение может отправлять числовые замеры скорости кадров и задержек интерфейса вместе с номером сборки. В них нет текста, фото и идентификатора аккаунта. При записи или просмотре замеров сервер удаляет записи старше 7 дней. В журнале остаётся до 500 пакетов замеров.</p></div>
 <div class="card"><h3>Технические данные</h3>
 <p>Для защиты от подбора пароля сервер учитывает число попыток входа с IP-адреса. IP-адрес хранится только как хеш и только на время ограничения.</p></div>
 <div class="card"><h3>Превью ссылок</h3>
@@ -118,7 +125,8 @@ details{display:none}
 <h2 id="permissions">Разрешения на телефоне</h2>
 <p class="sub">Каждое разрешение запрашивается только когда нужно, и его можно отозвать в настройках iOS.</p>
 <div class="grid">
-<div class="card"><h3>Фото</h3><p>Чтобы показать снимки в окне вложений и отправить выбранные. Можно дать доступ только к отдельным фото. Luma не загружает фото, которые вы не выбрали.</p></div>
+<div class="card"><h3>Фото</h3><p>Чтобы прикрепить снимки, откройте галерею в Luma. Можно разрешить доступ только к выбранным фото. Для сохранения QR-кода профиля в «Фото» Luma отдельно запрашивает право добавлять изображения.</p></div>
+<div class="card"><h3>Уведомления</h3><p>Включаются по желанию на каждом iPhone. Для доставки сервер связывает адрес уведомлений с текущим сеансом и языком. Сигнал проходит через Expo и Apple без имени собеседника, текста и фото. В настройках Luma можно проверить доставку и отключить её. Сервер удаляет привязку после получения запроса на отключение или выход из аккаунта.</p></div>
 <div class="card"><h3>Микрофон и распознавание речи</h3><p>Только для диктовки по вашему нажатию. Речь распознаёт встроенная служба Apple, текст попадает в черновик сообщения. Luma не сохраняет и не отправляет аудио на свой сервер.</p></div>
 <div class="card"><h3>Камера</h3><p>Не используется.</p></div>
 <div class="card"><h3>Геопозиция, контакты, реклама</h3><p>Не используются. В Luma нет рекламы и рекламных трекеров.</p></div>
@@ -129,7 +137,7 @@ details{display:none}
 <div class="card"><h3>Сервер</h3><p>Аккаунты, переписка, публикации и медиа хранятся в Cloudflare (Workers и Durable Objects). Данные передаются по HTTPS, но сквозного шифрования нет: технически сервер имеет доступ к содержимому.</p></div>
 <div class="card"><h3>Устройство</h3><p>На телефоне хранится кэш переписки, черновики и изображения. После выхода из аккаунта кэш остаётся на устройстве. Очистить кэш изображений можно в «Настройки → Кэш изображений».</p></div>
 <div class="card"><h3>Личная синхронизация</h3><p>Раздел «Настройки → Синхронизация» по желанию подключает ваше собственное хранилище Cloudflare. Ключ от него даёт доступ ко всей копии. Не публикуйте его и не отправляйте в чат.</p></div>
-<div class="card"><h3>Передача третьим лицам</h3><p>Мы не продаём данные и не передаём их рекламодателям. Данные обрабатывают только Cloudflare как хостинг и Expo для доставки обновлений приложения.</p></div>
+<div class="card"><h3>Сервисы</h3><p>Cloudflare обслуживает приложение и основные ссылки, Expo распространяет обновления. Expo и Apple участвуют в доставке уведомлений по вашему выбору. Резервные страницы на GitHub Pages открывают ссылку в приложении. Копий аккаунтов и переписки на них нет. Мы не продаём данные и не передаём их рекламодателям.</p></div>
 </div>
 
 <h2 id="rights">Ваши права</h2>
@@ -156,11 +164,31 @@ const links=document.querySelectorAll('nav a')
 document.addEventListener('click',e=>{if(!e.target.closest('summary'))menu.open=false})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})
 let current
+const locale=document.querySelector(".locale")
+const alternate=locale.getAttribute("href")
+// Hold the selected section during smooth anchor navigation and focus changes.
+let target=sections.find(h=>'#'+h.id===location.hash)
+function selectAnchor(hash){
+ target=sections.find(h=>'#'+h.id===hash)
+ highlight()
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]')
+ if(a && !e.defaultPrevented && !e.metaKey && !e.ctrlKey)selectAnchor(a.hash)
+})
+addEventListener('hashchange',()=>selectAnchor(location.hash))
+function resumeTracking(){target=undefined}
+for(const type of ['wheel','touchmove'])addEventListener(type,resumeTracking,{passive:true})
+addEventListener('pointerdown',e=>{if(e.clientX>=document.documentElement.clientWidth)resumeTracking()})
+addEventListener('keydown',e=>{
+ if(['PageUp','PageDown','Home','End','ArrowDown','ArrowUp',' '].includes(e.key))resumeTracking()
+})
 function highlight(){
  const limit=document.querySelector('header').offsetHeight+48
- const section=sections.filter(h=>h.getBoundingClientRect().top<=limit).pop()||sections[0]
+ const section=target||sections.filter(h=>h.getBoundingClientRect().top<=limit).pop()||sections[0]
  if(section===current)return
  current=section
+ locale.href=alternate+"#"+current.id
  for(const a of links){
   if(a.hash==='#'+current.id)a.setAttribute('aria-current','location')
   else a.removeAttribute('aria-current')
