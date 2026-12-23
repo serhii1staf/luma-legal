@@ -7,14 +7,16 @@ const http = require('node:http')
 const playwright = require('playwright')
 
 const health = 'https://luma-pocket-social.odi44972.workers.dev/health'
-const files = ['index.html', 'en/index.html', 'legal.js', 'legal.css', 'support/index.html', 'en/support/index.html', 'support/support.css', 'support/support.js', 'en/status/index.html', 'open/index.html', 'open/open.js', 'open/share.js', 'open/share.css', 'status/index.html', 'status/status.js', 'service.css']
+const files = ['app.png', 'index.html', 'en/index.html', 'legal.js', 'legal.css', 'support/index.html', 'en/support/index.html', 'support/support.css', 'support/support.js', 'en/status/index.html', 'open/index.html', 'open/open.js', 'open/share.js', 'open/share.css', 'status/index.html', 'status/status.js', 'service.css']
 for (const file of files.filter(f=>f.endsWith('.html'))) {
   const html=fs.readFileSync(path.join(__dirname,'..',file),'utf8')
+  assert.doesNotMatch(html.replace(health,''),/workers\.dev|github\.io|\bluma\b|\/metrics\//i)
+  if(file.endsWith('status/index.html'))assert.ok(html.includes('connect-src '+health+';'))
   assert.match(html,/<meta name="referrer" content="no-referrer">/)
   assert.match(html,/http-equiv="Content-Security-Policy" content="default-src 'none';/)
   assert.doesNotMatch(html,/unsafe-inline|unsafe-eval|<style>|<script>|\son\w+=|\sstyle=/i)
 }
-const mime = {html:'text/html', css:'text/css', js:'text/javascript'}
+const mime = {png:'image/png',html:'text/html', css:'text/css', js:'text/javascript'}
 const server = http.createServer((req, res) => {
   const file = new URL(req.url,'http://localhost').pathname.replace(/^\/luma-legal\//,'').replace(/(^|\/)$/, '$1index.html')
   if (!files.includes(file)) return res.writeHead(404).end()
@@ -22,11 +24,15 @@ const server = http.createServer((req, res) => {
   res.end(fs.readFileSync(path.join(__dirname, '..', file)))
 })
 
-async function run(engine, origin) {
+async function run(engine, fixtureOrigin) {
+  // Use the real Pages Origin but serve every request from our loopback fixture
+  // or a controlled response. A local address is not a production CORS origin.
+  const origin = 'https://serhii1staf.github.io'
   const base = origin+'/luma-legal/'
   const browser = await playwright[engine].launch()
   try {
-    const page = await browser.newPage({locale:'ru-RU', serviceWorkers:'block', reducedMotion:'reduce'})
+    const context = await browser.newContext({locale:'ru-RU', serviceWorkers:'block', reducedMotion:'reduce'})
+    const page = await context.newPage()
     const errors = [], requests = [], healthRequests = []
     let mode = 'ok', pending
     page.setDefaultTimeout(5000)
@@ -34,7 +40,7 @@ async function run(engine, origin) {
     page.on('console', msg => {
       if (/Content.Security.Policy|violates the following|Refused to/i.test(msg.text())) errors.push(msg.text())
     })
-    await page.route('**/*', async route => {
+    await page.context().route('**/*', async route => {
       const req = route.request()
       if (req.url() === health) {
         healthRequests.push(req)
@@ -45,12 +51,16 @@ async function run(engine, origin) {
         if (mode === 'offline') return route.abort()
         const payloads = {ok:'{"ok":true}', wrong:'{"ok":"true"}', invalid:'<html>'}
         return route.fulfill({status:mode === 'http' ? 503 : 200,
-          headers:{'access-control-allow-origin':origin,'content-type':'application/json'},
+          headers:{'access-control-allow-origin':mode==='denied'?'https://plimray.com':origin,'content-type':'application/json','vary':'Origin'},
           body:payloads[mode] || payloads.ok})
       }
       requests.push(req.url())
       if (req.headers().referer) errors.push('Unexpected referrer header')
-      if (req.url().startsWith(base)) return route.continue()
+      if (req.url().startsWith(base)) {
+        const response = await fetch(fixtureOrigin+new URL(req.url()).pathname,{redirect:'manual'})
+        if (response.status!==200) errors.push(req.url())
+        return route.fulfill({status:response.status,headers:Object.fromEntries(response.headers),body:Buffer.from(await response.arrayBuffer())})
+      }
       errors.push(req.url())
       return route.abort()
     })
@@ -193,14 +203,14 @@ async function run(engine, origin) {
     assert.equal(page.url(),base+'open/#@Example')
     assert.equal(await launch.getAttribute('href'),'lumapocket://username/example')
     await page.goto(base+'status/')
-    const frame = await browser.newPage()
+    const frame = await page.context().newPage()
     await frame.setContent('<iframe src="'+base+'open/#@Example"></iframe><iframe src="'+base+'status/"></iframe>')
     const embedded=frame.frameLocator('iframe')
     assert.equal(await embedded.first().locator('#launch').getAttribute('href'),null)
     assert.ok(await embedded.first().locator('#lookup').isHidden())
     assert.ok(await embedded.last().locator('#health').isHidden())
     await frame.close()
-    for (mode of ['ok','wrong','invalid','http','offline','timeout','ok']) {
+    for (mode of ['ok','wrong','invalid','http','denied','offline','timeout','ok']) {
       const before = healthRequests.length
       const check = page.locator('#check')
       await check.click()
@@ -220,15 +230,19 @@ async function run(engine, origin) {
       const req = healthRequests.at(-1)
       assert.equal(req.method(),'GET')
       const headers = await req.allHeaders()
+      assert.equal(headers.origin,origin)
       for (const name of ['authorization','cookie','referer']) assert.equal(headers[name],undefined)
     }
     await page.goto(base+'en/status/')
     await page.locator('#check').click()
     await page.locator('[data-state="ok"]').waitFor()
     assert.equal(await page.locator('#state').innerText(),'Server available')
+    await page.evaluate(()=>window.dispatchEvent(new Event('pagehide')))
+    assert.equal(await page.locator('#health').getAttribute('data-state'),'idle')
+    assert.equal(await page.locator('#detail').innerText(),'No check has run yet.')
     assert.deepEqual(await page.evaluate(()=>[localStorage.length, sessionStorage.length, document.cookie]),[0,0,''])
     assert.deepEqual(errors,[])
-    console.log(engine+' passed. 4 sizes, 4 profile links, '+invalid.length+' invalid links, 8 server checks, 2 support pages.')
+    console.log(engine+' passed. 4 sizes, 4 profile links, '+invalid.length+' invalid links, 9 server checks, 2 support pages.')
   } finally { await browser.close() }
 }
 

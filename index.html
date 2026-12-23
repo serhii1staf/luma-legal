@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#07090f">
 <title>Plimray — конфиденциальность и условия</title>
 <meta name="description" content="Какие данные собирает Plimray, где они хранятся и правила использования приложения.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
-<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<link rel="icon" href="app.png">
 <link rel="alternate" hreflang="en" href="en/">
 <link rel="stylesheet" href="./legal.css">
 </head>
 <body id="top">
 <header><div class="wrap">
-<a href="#top" class="brand" aria-label="Plimray, к началу">Plimray</a>
+<a href="#top" class="brand" aria-label="Plimray, к началу"><img alt="" width="32" height="32" referrerpolicy="no-referrer" src="app.png">Plimray</a>
 <span class="date">Бета-версия · Обновлено 23 декабря 2026</span>
 <a href="en/" class="locale" hreflang="en" lang="en">English</a>
 <details><summary>Разделы</summary><nav aria-label="Разделы"><a href="#privacy">Конфиденциальность</a>
@@ -41,7 +41,7 @@
 <p class="sub">Только то, что нужно для работы аккаунта, переписки и ленты.</p>
 <div class="grid">
 <div class="card"><h3>Аккаунт<em class="tag">обязательно</em></h3>
-<ul><li>Имя пользователя и отображаемое имя.</li><li>Пароль. Сервер хранит только его хеш (PBKDF2, 100 000 итераций) с солью, сам пароль не сохраняется.</li><li>Сессия входа с ограниченным сроком действия.</li></ul></div>
+<ul><li>Имя пользователя и отображаемое имя.</li><li>Пароль. Сервер хранит хеш пароля с солью. Сам пароль не сохраняется.</li><li>Сессия входа с ограниченным сроком действия.</li></ul></div>
 <div class="card"><h3>Профиль<em class="tag">по желанию</em></h3>
 <ul><li>Фото профиля и текст «О себе».</li><li>Профиль виден всем зарегистрированным участникам.</li></ul></div>
 <div class="card"><h3>Сообщения и публикации</h3>
@@ -64,7 +64,7 @@
 <div class="card"><h3>Фото</h3><p>Чтобы прикрепить снимки, откройте галерею в Plimray. Можно разрешить доступ только к выбранным фото. Для сохранения QR-кода профиля в «Фото» Plimray отдельно запрашивает право добавлять изображения.</p></div>
 <div class="card"><h3>Уведомления</h3><p>Включаются по желанию на каждом iPhone. Для доставки сервер связывает адрес уведомлений с текущим сеансом и языком. Сигнал проходит через Expo и Apple без имени собеседника, текста и фото. В настройках Plimray можно проверить доставку и отключить её. Сервер удаляет привязку после получения запроса на отключение или выход из аккаунта.</p></div>
 <div class="card"><h3>Микрофон и распознавание речи</h3><p>Только для диктовки по вашему нажатию. Речь распознаёт встроенная служба Apple, текст попадает в черновик сообщения. Plimray не сохраняет и не отправляет аудио на свой сервер.</p></div>
-<div class="card"><h3>Камера</h3><p>Не используется.</p></div>
+<div class="card"><h3>Камера</h3><p>Plimray запрашивает доступ, когда вы открываете камеру для съёмки или сканирования QR-кода профиля.</p></div>
 <div class="card"><h3>Геопозиция, контакты, реклама</h3><p>Не используются. В Plimray нет рекламы и рекламных трекеров.</p></div>
 </div>
 
@@ -73,7 +73,7 @@
 <div class="card"><h3>Сервер</h3><p>Аккаунты, переписка, публикации и медиа хранятся в Cloudflare (Workers и Durable Objects). Данные передаются по HTTPS, но сквозного шифрования нет: технически сервер имеет доступ к содержимому.</p></div>
 <div class="card"><h3>Устройство</h3><p>На телефоне хранится кэш переписки, черновики и изображения. После выхода из аккаунта кэш остаётся на устройстве. Очистить кэш изображений можно в «Настройки → Кэш изображений».</p></div>
 <div class="card"><h3>Личная синхронизация</h3><p>Раздел «Настройки → Синхронизация» по желанию подключает ваше собственное хранилище Cloudflare. Ключ от него даёт доступ ко всей копии. Не публикуйте его и не отправляйте в чат.</p></div>
-<div class="card"><h3>Сервисы</h3><p>Cloudflare обслуживает приложение и основные ссылки, Expo распространяет обновления. Expo и Apple участвуют в доставке уведомлений по вашему выбору. Резервные страницы на GitHub Pages открывают ссылку в приложении. Копий аккаунтов и переписки на них нет. Мы не продаём данные и не передаём их рекламодателям.</p></div>
+<div class="card"><h3>Сервисы</h3><p>Сайт Plimray работает на Firebase Hosting, резервные страницы — на GitHub Pages. При открытии прямой ссылки на профиль хостинг получает её путь. Страница состояния обращается к серверу Cloudflare только при нажатии кнопки проверки. Expo распространяет обновления. Expo и Apple участвуют в доставке уведомлений по вашему выбору. На страницах сайта нет копий аккаунтов и переписки. Мы не продаём данные и не передаём их рекламодателям.</p></div>
 </div>
 
 <h2 id="rights">Ваши права</h2>

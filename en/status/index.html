@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#07090f">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src https://luma-pocket-social.odi44972.workers.dev/health; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://luma-pocket-social.odi44972.workers.dev/health; base-uri 'none'; form-action 'none'">
 <title>Service status · Plimray</title>
-<meta name="description" content="Check the connection to the Plimray server from your device.">
-<link rel="icon" href="data:,">
+<meta name="description" content="Check whether your device can reach Plimray.">
+<link rel="icon" href="../../app.png">
 <link rel="stylesheet" href="../../service.css">
 <script src="../../status/status.js" defer></script>
 </head>
-<body>
+<body class="status">
 <header><div class="wrap">
-<a class="brand" href="../" aria-label="Plimray home">Plimray</a>
+<a class="brand" href="../" aria-label="Plimray home"><img alt="" width="32" height="32" referrerpolicy="no-referrer" src="../../app.png">Plimray</a>
 <a class="more" href="../../open/">Open profile</a>
 </div></header>
 <main>
@@ -26,14 +26,14 @@
 <div id="health" hidden>
 <div class="result" role="status" aria-live="polite" aria-atomic="true">
 <span class="dot" aria-hidden="true"></span>
-<div><strong id="state">Plimray server</strong><p id="detail">Check the connection from this device.</p></div>
+<div><strong id="state">Connection to Plimray</strong><p id="detail">No check has run yet.</p></div>
 </div>
 <button type="button" class="primary" id="check">Check connection</button>
-<p class="hint">No sign-in required. This tests whether the server can respond to this device.</p>
+<p class="hint">Check whether the server responds to this device. No sign-in required.</p>
 </div>
 </section>
 </main>
-<footer class="wrap"><span>© 2026 Plimray</span>
+<footer class="wrap"><a lang="ru" hreflang="ru" href="../../status/">Русский</a>
 <nav aria-label="Documents"><a href="../support/">Support</a><a href="../#privacy">Privacy</a><a href="../#terms">Terms</a></nav>
 </footer>
 </body>

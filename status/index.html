@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#07090f">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src https://luma-pocket-social.odi44972.workers.dev/health; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://luma-pocket-social.odi44972.workers.dev/health; base-uri 'none'; form-action 'none'">
 <title>Состояние сервисов · Plimray</title>
 <meta name="description" content="Проверьте, доступен ли сервер Plimray с вашего устройства.">
-<link rel="icon" href="data:,">
+<link rel="icon" href="../app.png">
 <link rel="stylesheet" href="../service.css">
 <script src="./status.js" defer></script>
 </head>
-<body>
+<body class="status">
 <header><div class="wrap">
-<a class="brand" href="../" aria-label="Plimray, главная">Plimray</a>
+<a class="brand" href="../" aria-label="Plimray, главная"><img alt="" width="32" height="32" referrerpolicy="no-referrer" src="../app.png">Plimray</a>
 <a class="more" href="../open/">Открыть профиль</a>
 </div></header>
 <main>
@@ -26,14 +26,14 @@
 <div id="health" hidden>
 <div class="result" role="status" aria-live="polite" aria-atomic="true">
 <span class="dot" aria-hidden="true"></span>
-<div><strong id="state">Сервер Plimray</strong><p id="detail">Проверьте соединение с этого устройства.</p></div>
+<div><strong id="state">Связь с Plimray</strong><p id="detail">Проверка ещё не запускалась.</p></div>
 </div>
 <button type="button" class="primary" id="check">Проверить соединение</button>
-<p class="hint">Вход в аккаунт не нужен. Проверка показывает только доступность сервера.</p>
+<p class="hint">Проверим, отвечает ли сервер этому устройству. Вход в аккаунт не нужен.</p>
 </div>
 </section>
 </main>
-<footer class="wrap"><span>© 2026 Plimray</span>
+<footer class="wrap"><a lang="en" hreflang="en" href="../en/status/">English</a>
 <nav aria-label="Документы"><a href="../support/">Поддержка</a><a href="../#privacy">Конфиденциальность</a><a href="../#terms">Условия</a></nav>
 </footer>
 </body>

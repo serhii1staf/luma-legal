@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#07090f">
 <title>Plimray · Privacy and terms</title>
 <meta name="description" content="How Plimray handles your account, photos, chats and notifications, and the terms of using the app.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
-<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<link rel="icon" href="../app.png">
 <link rel="alternate" hreflang="ru" href="../">
 <link rel="stylesheet" href="../legal.css">
 </head>
 <body id="top">
 <header><div class="wrap">
-<a href="#top" class="brand" aria-label="Plimray, back to top">Plimray</a>
+<a href="#top" class="brand" aria-label="Plimray, back to top"><img alt="" width="32" height="32" referrerpolicy="no-referrer" src="../app.png">Plimray</a>
 <span class="date">Beta · Updated December 23, 2026</span>
 <a href="../" class="locale" hreflang="ru" lang="ru">Русский</a>
 <details><summary>Sections</summary><nav aria-label="Sections"><a href="#privacy">Privacy</a>
@@ -39,7 +39,7 @@
 <h2 id="data">Data we use</h2>
 <p class="sub">Your account connects your profile, conversations and posts across devices.</p>
 <div class="grid">
-<div class="card"><h3>Account<em class="tag">required</em></h3><ul><li>Username and display name.</li><li>The server saves a salted password hash using PBKDF2 with 100,000 iterations. It discards the password itself.</li><li>A sign-in session with an expiry date.</li></ul></div>
+<div class="card"><h3>Account<em class="tag">required</em></h3><ul><li>Username and display name.</li><li>The server saves a salted password hash. It discards the password itself.</li><li>A sign-in session with an expiry date.</li></ul></div>
 <div class="card"><h3>Profile<em class="tag">optional</em></h3><ul><li>You can add a profile photo and a bio.</li><li>Other members can see your profile when they sign in.</li></ul></div>
 <div class="card"><h3>Chats and posts</h3><ul><li>Messages, photos, albums, captions, reactions and forwards.</li><li>The server keeps a record of changes, including earlier versions of edited messages and posts.</li><li>You must sign in to access media files of up to 8 MB. The server records the uploader’s account ID for new files. Participants can view photos in their conversation. Other members can see profile pictures and photos in posts. A file link alone does not grant access.</li><li>Deleting the original message leaves any copies that a recipient saved or forwarded. A device may also keep a cached copy of a photo it has already displayed.</li></ul></div>
 <div class="card"><h3>Plimray assistant</h3><p>If you agree to use the assistant, Plimray sends up to eight recent turns of that conversation to Cloudflare Workers AI. These can include quoted text and photo captions. The service owner also tests NVIDIA on their own account. The assistant cannot read your other chats or change your account settings.</p></div>
@@ -54,14 +54,14 @@
 <div class="card"><h3>Photos</h3><p>Open the gallery to attach an image. You can allow access to selected photos only. Saving your profile QR code uses a separate permission to add an image to Photos.</p></div>
 <div class="card"><h3>Notifications</h3><p>Turn these on separately for each iPhone. The server links a delivery token to your session and language. Expo and Apple deliver a generic alert without sender names, message text or photos. You can test alerts or turn them off in Plimray. The server removes the registration when it receives your request to disable notifications or sign out.</p></div>
 <div class="card"><h3>Dictation</h3><p>Hold the microphone button to dictate a draft with Apple’s speech recognition service. Plimray does not save the audio or send it to Plimray’s servers.</p></div>
-<div class="card"><h3>Camera, location and contacts</h3><p>Plimray does not use your camera, location or address book. The app contains no ads or advertising trackers.</p></div>
+<div class="card"><h3>Camera, location and contacts</h3><p>Plimray asks for camera access when you take a photo or scan a profile QR code. It does not use your location or address book. The app contains no ads or advertising trackers.</p></div>
 </div>
 <h2 id="storage">Storage and services</h2>
 <div class="grid">
 <div class="card"><h3>Server</h3><p>Cloudflare Workers and Durable Objects store accounts, messages, posts and media. HTTPS protects data in transit. The server can access the content.</p></div>
 <div class="card"><h3>Your phone</h3><p>Cached chats, drafts and photos can remain on the device after you sign out. You can clear the image cache in Plimray’s settings.</p></div>
 <div class="card"><h3>Personal sync</h3><p>If you connect your own Cloudflare storage in sync settings, its key allows access to the entire copy. Keep that key private.</p></div>
-<div class="card"><h3>Other services</h3><p>Cloudflare hosts the primary links. Expo supplies app updates. Expo and Apple deliver notifications if you enable them. Backup pages on GitHub Pages open links in Plimray without storing copies of accounts or chats. We do not sell data or share it with advertisers.</p></div>
+<div class="card"><h3>Other services</h3><p>Firebase Hosting serves the website and GitHub Pages serves its backup. When you open a direct profile link, the host receives its path. The status page contacts the Cloudflare server only when you select Check connection. Expo supplies app updates. Expo and Apple deliver notifications if you enable them. These pages do not store copies of accounts or chats. We do not sell data or share it with advertisers.</p></div>
 </div>
 <h2 id="rights">Your choices</h2>
 <div class="card"><ul><li>You can edit your profile and delete your posts in Plimray.</li><li>You can ask the developer for a copy of your data or for deletion of your account and associated server data.</li><li>Password recovery is not yet available. For help, visit <a href="support/">Plimray Support</a>.</li></ul></div>
