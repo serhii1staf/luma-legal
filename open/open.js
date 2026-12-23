@@ -50,8 +50,16 @@ function showError(invalid) {
 }
 
 function render() {
+  // Pages cannot send frame-ancestors. Leave interactive controls hidden in embeds.
+  if (self !== top) return
   const fragment = location.hash.slice(1)
   const target = profileTarget(fragment)
+  // The legacy link uses only a fragment. Do not retain trackers in copied URLs.
+  if (location.search) {
+    const clean = new URL(location.href)
+    clean.search = ''
+    try { history.replaceState(history.state, '', clean.href) } catch {}
+  }
   launch.removeAttribute('href')
   handle.value = ''
   profile.hidden = !target

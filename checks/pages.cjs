@@ -7,10 +7,16 @@ const http = require('node:http')
 const playwright = require('playwright')
 
 const health = 'https://luma-pocket-social.odi44972.workers.dev/health'
-const files = ['index.html', 'en/index.html', 'support/index.html', 'en/support/index.html', 'support/support.css', 'support/support.js', 'en/status/index.html', 'open/index.html', 'open/open.js', 'open/share.js', 'open/share.css', 'status/index.html', 'status/status.js', 'service.css']
+const files = ['index.html', 'en/index.html', 'legal.js', 'legal.css', 'support/index.html', 'en/support/index.html', 'support/support.css', 'support/support.js', 'en/status/index.html', 'open/index.html', 'open/open.js', 'open/share.js', 'open/share.css', 'status/index.html', 'status/status.js', 'service.css']
+for (const file of files.filter(f=>f.endsWith('.html'))) {
+  const html=fs.readFileSync(path.join(__dirname,'..',file),'utf8')
+  assert.match(html,/<meta name="referrer" content="no-referrer">/)
+  assert.match(html,/http-equiv="Content-Security-Policy" content="default-src 'none';/)
+  assert.doesNotMatch(html,/unsafe-inline|unsafe-eval|<style>|<script>|\son\w+=|\sstyle=/i)
+}
 const mime = {html:'text/html', css:'text/css', js:'text/javascript'}
 const server = http.createServer((req, res) => {
-  const file = req.url.replace(/^\/luma-legal\//,'').replace(/(^|\/)$/, '$1index.html')
+  const file = new URL(req.url,'http://localhost').pathname.replace(/^\/luma-legal\//,'').replace(/(^|\/)$/, '$1index.html')
   if (!files.includes(file)) return res.writeHead(404).end()
   res.writeHead(200, {'Content-Type':mime[file.split('.').pop()]+'; charset=utf-8'})
   res.end(fs.readFileSync(path.join(__dirname, '..', file)))
@@ -43,6 +49,7 @@ async function run(engine, origin) {
           body:payloads[mode] || payloads.ok})
       }
       requests.push(req.url())
+      if (req.headers().referer) errors.push('Unexpected referrer header')
       if (req.url().startsWith(base)) return route.continue()
       errors.push(req.url())
       return route.abort()
@@ -181,6 +188,18 @@ async function run(engine, origin) {
     await page.waitForURL(base+'status/')
     assert.ok(requests.every(url=>!url.includes('#')&&!url.includes('?')&&!url.toLowerCase().includes('secret')))
     assert.equal(healthRequests.length,0)
+    await page.goto(base+'open/?demo=1#@Example')
+    await launch.waitFor()
+    assert.equal(page.url(),base+'open/#@Example')
+    assert.equal(await launch.getAttribute('href'),'lumapocket://username/example')
+    await page.goto(base+'status/')
+    const frame = await browser.newPage()
+    await frame.setContent('<iframe src="'+base+'open/#@Example"></iframe><iframe src="'+base+'status/"></iframe>')
+    const embedded=frame.frameLocator('iframe')
+    assert.equal(await embedded.first().locator('#launch').getAttribute('href'),null)
+    assert.ok(await embedded.first().locator('#lookup').isHidden())
+    assert.ok(await embedded.last().locator('#health').isHidden())
+    await frame.close()
     for (mode of ['ok','wrong','invalid','http','offline','timeout','ok']) {
       const before = healthRequests.length
       const check = page.locator('#check')

@@ -51,4 +51,4 @@ check.addEventListener('click', async () => {
     check.disabled = false
   }
 })
-panel.hidden = false
+if (self === top) panel.hidden = false

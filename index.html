@@ -8,74 +8,10 @@
 <title>Plimray — конфиденциальность и условия</title>
 <meta name="description" content="Какие данные собирает Plimray, где они хранятся и правила использования приложения.">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<link rel="icon" href="data:,">
 <link rel="alternate" hreflang="en" href="en/">
-<style>
-*{box-sizing:border-box}
-:root{color-scheme:dark;--line:#29292b;--muted:#b3b3b9;--offset:100px}
-body{margin:0;background:#000;color:#fafafa;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-a:hover,button:hover{color:#fff}
-:focus-visible{outline:2px solid white;outline-offset:3px}
-.wrap{max-width:1176px;padding-inline:40px;margin:auto}
-header{position:sticky;top:0;z-index:2;background:#000;border-bottom:1px solid var(--line)}
-header .wrap,footer{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:16px}
-.locale{display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;border:1px solid #37373a;border-radius:22px;min-height:44px;font-size:14px;margin-left:auto}
-header .date{margin-left:8px}
-.card a{text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
-@media(max-width:365px){header .wrap{gap:10px}.locale{padding:6px 10px}}
-.brand{font-weight:650;letter-spacing:-1.1px;font-size:26px;display:flex;align-items:center;gap:9px}
-.brand:before{content:"";width:25px;height:25px;border-radius:50%;box-shadow:inset 7px -4px 0 white;transform:rotate(-12deg)}
-.date,footer{font-size:14px;color:var(--muted)}
-.layout{display:grid;grid-template-columns:256px minmax(0,1fr);gap:clamp(36px,5vw,90px);padding-block:60px}
-aside{align-self:start;position:sticky;top:calc(var(--offset) + 40px)}
-h1{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:550;color:#99999f;margin:0 0 18px 15px}
-nav{display:grid;gap:4px}
-nav a{padding:11px 15px;border-radius:12px;color:var(--muted);font-size:15px;line-height:1.4}
-nav a[aria-current]{background:#202022;color:#fff;font-weight:550}
-nav a:hover{background:#161617}
-main{min-width:0}
-h2,h3,p,ul{margin:0}
-h2{scroll-margin-top:var(--offset);font-size:clamp(32px,3.25vw,46px);letter-spacing:-.045em;font-weight:630;line-height:1.14;margin-bottom:16px;text-wrap:balance}
-h2:first-child{font-size:clamp(34px,4vw,54px)}
-h2:not(:first-child){margin-top:56px}
-.sub{font-size:18px;color:var(--muted);max-width:64ch;line-height:1.5;margin-bottom:24px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
-.card{border-radius:22px;background:#141415;padding:26px;min-width:0;color:#c6c6ca;overflow-wrap:anywhere}
-h3{font-size:21px;color:white;line-height:1.22;letter-spacing:-.025em;margin-bottom:14px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:9px}
-.tag{font-size:12px;letter-spacing:0;font-weight:500;font-style:normal;background:#29292b;color:#ddd;padding:5px 9px;border-radius:20px}
-ul{padding-left:19px}
-li+li{margin-top:8px}
-li::marker{color:#78787d}
-.card:last-child:nth-child(odd),#data+.sub+.grid>.card:nth-child(3){grid-column:1/-1}
-.note{border:1px solid #333334;background:#0b0b0c}
-.note b{color:#fff}
-footer.wrap{border-top:1px solid var(--line);padding-block:24px;flex-wrap:wrap}
-footer a{text-decoration:underline;text-underline-offset:4px}
-details{display:none}
-@media(max-width:970px){.grid{grid-template-columns:1fr}.layout{grid-template-columns:226px minmax(0,1fr)}.wrap{padding-inline:26px}}
-@media(max-width:780px){
- :root{--offset:84px}
- header .wrap{min-height:62px}
- .layout{display:block;padding-block:30px}
- aside{display:none}
- details{display:block}
- summary{cursor:pointer;list-style:none;padding:10px 0;font-size:15px}
- summary::-webkit-details-marker{display:none}
- summary:after{content:"";display:inline-block;width:7px;height:7px;margin:0 3px 3px 10px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
- details[open] summary:after{transform:rotate(225deg);margin-bottom:0}
- details nav{position:absolute;left:0;right:0;top:100%;padding:8px 16px 18px;background:#000;border-bottom:1px solid var(--line);max-height:calc(100dvh - 64px);overflow:auto}
- .wrap{padding-inline:clamp(16px,5vw,32px)}
- .date{display:none}
- main:before{content:attr(data-date);display:block;font-size:13px;color:#a4a4aa;margin-bottom:12px}
- h2,h2:first-child{font-size:clamp(22px,7.45vw,40px);letter-spacing:-.04em;overflow-wrap:anywhere}
- h2:not(:first-child){margin-top:38px}
- .sub{font-size:16px;margin-bottom:18px}
- .card{padding:20px;border-radius:18px;font-size:15px}
- .grid{gap:12px;margin-top:18px}
- h3{font-size:19px}
-}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-</style>
+<link rel="stylesheet" href="./legal.css">
 </head>
 <body id="top">
 <header><div class="wrap">
@@ -157,46 +93,6 @@ details{display:none}
 </main>
 </div>
 <footer class="wrap"><span>© 2026 Plimray</span><a href="support/">Поддержка</a><a href="status/">Состояние сервисов</a><a href="#top">К началу</a></footer>
-<script>
-const menu=document.querySelector('details')
-const sections=[...document.querySelectorAll('main h2')]
-const links=document.querySelectorAll('nav a')
-document.addEventListener('click',e=>{if(!e.target.closest('summary'))menu.open=false})
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})
-let current
-const locale=document.querySelector(".locale")
-const alternate=locale.getAttribute("href")
-// Hold the selected section during smooth anchor navigation and focus changes.
-let target=sections.find(h=>'#'+h.id===location.hash)
-function selectAnchor(hash){
- target=sections.find(h=>'#'+h.id===hash)
- highlight()
-}
-document.addEventListener('click',e=>{
- const a=e.target.closest('a[href^="#"]')
- if(a && !e.defaultPrevented && !e.metaKey && !e.ctrlKey)selectAnchor(a.hash)
-})
-addEventListener('hashchange',()=>selectAnchor(location.hash))
-function resumeTracking(){target=undefined}
-for(const type of ['wheel','touchmove'])addEventListener(type,resumeTracking,{passive:true})
-addEventListener('pointerdown',e=>{if(e.clientX>=document.documentElement.clientWidth)resumeTracking()})
-addEventListener('keydown',e=>{
- if(['PageUp','PageDown','Home','End','ArrowDown','ArrowUp',' '].includes(e.key))resumeTracking()
-})
-function highlight(){
- const limit=document.querySelector('header').offsetHeight+48
- const section=target||sections.filter(h=>h.getBoundingClientRect().top<=limit).pop()||sections[0]
- if(section===current)return
- current=section
- locale.href=alternate+"#"+current.id
- for(const a of links){
-  if(a.hash==='#'+current.id)a.setAttribute('aria-current','location')
-  else a.removeAttribute('aria-current')
- }
-}
-addEventListener('scroll',highlight,{passive:true})
-addEventListener('resize',highlight)
-highlight()
-</script>
+<script src="./legal.js" defer></script>
 </body>
 </html>
