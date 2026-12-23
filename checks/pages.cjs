@@ -137,7 +137,7 @@ async function run(engine, origin) {
     assert.equal(await page.locator('#qr-status').textContent(),'Ссылка скопирована')
     assert.equal(await page.locator('#qr-code').evaluate(canvas=>canvas.width>=1024&&canvas.width===canvas.height),true)
     const [file] = await Promise.all([page.waitForEvent('download'),page.locator('#qr-save').click()])
-    assert.equal(file.suggestedFilename(),'Luma-QR.png')
+    assert.equal(file.suggestedFilename(),'Plimray-QR.png')
     const bytes = fs.readFileSync(await file.path())
     assert.equal(bytes.subarray(1,4).toString(),'PNG')
     await page.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw new Error('blocked')}})

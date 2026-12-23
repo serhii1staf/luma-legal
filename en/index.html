@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
-<title>Luma · Privacy and terms</title>
-<meta name="description" content="How Luma handles your account, photos, chats and notifications, and the terms of using the app.">
+<title>Plimray · Privacy and terms</title>
+<meta name="description" content="How Plimray handles your account, photos, chats and notifications, and the terms of using the app.">
 <meta name="referrer" content="no-referrer">
 <link rel="alternate" hreflang="ru" href="../">
 <style>
@@ -79,7 +79,7 @@ details{display:none}
 </head>
 <body id="top">
 <header><div class="wrap">
-<a href="#top" class="brand" aria-label="Luma, back to top">Luma</a>
+<a href="#top" class="brand" aria-label="Plimray, back to top">Plimray</a>
 <span class="date">Beta · Updated December 22, 2026</span>
 <a href="../" class="locale" hreflang="ru" lang="ru">Русский</a>
 <details><summary>Sections</summary><nav aria-label="Sections"><a href="#privacy">Privacy</a>
@@ -98,7 +98,7 @@ details{display:none}
 <a href="#terms">Terms of use</a></nav></aside>
 <main data-date="Beta · Updated December 22, 2026">
 <h2 id="privacy">Privacy</h2>
-<p class="sub">Luma is a social app in beta. This page explains what happens to the information you share.</p>
+<p class="sub">Plimray is a social app in beta. This page explains what happens to the information you share.</p>
 <div class="card note"><p><b>Before you post.</b> All signed-in members can see your profile and posts. Messages and posts are stored on Cloudflare servers without end-to-end encryption. Keep passwords and sensitive documents out of chats.</p></div>
 <h2 id="data">Data we use</h2>
 <p class="sub">Your account connects your profile, conversations and posts across devices.</p>
@@ -106,9 +106,9 @@ details{display:none}
 <div class="card"><h3>Account<em class="tag">required</em></h3><ul><li>Username and display name.</li><li>The server saves a salted password hash using PBKDF2 with 100,000 iterations. It discards the password itself.</li><li>A sign-in session with an expiry date.</li></ul></div>
 <div class="card"><h3>Profile<em class="tag">optional</em></h3><ul><li>You can add a profile photo and a bio.</li><li>Other members can see your profile when they sign in.</li></ul></div>
 <div class="card"><h3>Chats and posts</h3><ul><li>Messages, photos, albums, captions, reactions and forwards.</li><li>The server keeps a record of changes, including earlier versions of edited messages and posts.</li><li>Media files up to 8 MB have long, random addresses. Anyone with a file link can open it.</li></ul></div>
-<div class="card"><h3>Luma assistant</h3><p>If you agree to use the assistant, Luma sends up to eight recent turns of that conversation to Cloudflare Workers AI. These can include quoted text and photo captions. The service owner also tests NVIDIA on their own account. The assistant cannot read your other chats or change your account settings.</p></div>
+<div class="card"><h3>Plimray assistant</h3><p>If you agree to use the assistant, Plimray sends up to eight recent turns of that conversation to Cloudflare Workers AI. These can include quoted text and photo captions. The service owner also tests NVIDIA on their own account. The assistant cannot read your other chats or change your account settings.</p></div>
 <div class="card"><h3>Reports and blocks</h3><p>When you report a member or post, the server stores the report and your reason. It also stores your list of blocked members.</p></div>
-<div class="card"><h3>Performance</h3><p>Luma can send numerical frame timings, interface delays and the build number to diagnose slow screens. These records exclude messages, photos and account identifiers. The server removes records older than seven days whenever it receives or reads performance data. The log holds up to 500 batches.</p></div>
+<div class="card"><h3>Performance</h3><p>Plimray can send numerical frame timings, interface delays and the build number to diagnose slow screens. These records exclude messages, photos and account identifiers. The server removes records older than seven days whenever it receives or reads performance data. The log holds up to 500 batches.</p></div>
 <div class="card"><h3>Sign-in attempts</h3><p>To limit repeated attempts, the server temporarily stores a hash of the IP address and the number of attempts.</p></div>
 <div class="card"><h3>Link previews</h3><p>If you paste an HTTPS link, your phone may request a preview from the website before you send your message. Incoming links load a preview when you tap them. The phone keeps up to 80 previews for up to seven days.</p></div>
 </div>
@@ -116,21 +116,21 @@ details{display:none}
 <p class="sub">You can change permissions in iPhone Settings at any time.</p>
 <div class="grid">
 <div class="card"><h3>Photos</h3><p>Open the gallery to attach an image. You can allow access to selected photos only. Saving your profile QR code uses a separate permission to add an image to Photos.</p></div>
-<div class="card"><h3>Notifications</h3><p>Turn these on separately for each iPhone. The server links a delivery token to your session and language. Expo and Apple deliver a generic alert without sender names, message text or photos. You can test alerts or turn them off in Luma. The server removes the registration when it receives your request to disable notifications or sign out.</p></div>
-<div class="card"><h3>Dictation</h3><p>Hold the microphone button to dictate a draft with Apple’s speech recognition service. Luma does not save the audio or send it to Luma’s servers.</p></div>
-<div class="card"><h3>Camera, location and contacts</h3><p>Luma does not use your camera, location or address book. The app contains no ads or advertising trackers.</p></div>
+<div class="card"><h3>Notifications</h3><p>Turn these on separately for each iPhone. The server links a delivery token to your session and language. Expo and Apple deliver a generic alert without sender names, message text or photos. You can test alerts or turn them off in Plimray. The server removes the registration when it receives your request to disable notifications or sign out.</p></div>
+<div class="card"><h3>Dictation</h3><p>Hold the microphone button to dictate a draft with Apple’s speech recognition service. Plimray does not save the audio or send it to Plimray’s servers.</p></div>
+<div class="card"><h3>Camera, location and contacts</h3><p>Plimray does not use your camera, location or address book. The app contains no ads or advertising trackers.</p></div>
 </div>
 <h2 id="storage">Storage and services</h2>
 <div class="grid">
 <div class="card"><h3>Server</h3><p>Cloudflare Workers and Durable Objects store accounts, messages, posts and media. HTTPS protects data in transit. The server can access the content.</p></div>
-<div class="card"><h3>Your phone</h3><p>Cached chats, drafts and photos can remain on the device after you sign out. You can clear the image cache in Luma’s settings.</p></div>
+<div class="card"><h3>Your phone</h3><p>Cached chats, drafts and photos can remain on the device after you sign out. You can clear the image cache in Plimray’s settings.</p></div>
 <div class="card"><h3>Personal sync</h3><p>If you connect your own Cloudflare storage in sync settings, its key allows access to the entire copy. Keep that key private.</p></div>
-<div class="card"><h3>Other services</h3><p>Cloudflare hosts the primary links. Expo supplies app updates. Expo and Apple deliver notifications if you enable them. Backup pages on GitHub Pages open links in Luma without storing copies of accounts or chats. We do not sell data or share it with advertisers.</p></div>
+<div class="card"><h3>Other services</h3><p>Cloudflare hosts the primary links. Expo supplies app updates. Expo and Apple deliver notifications if you enable them. Backup pages on GitHub Pages open links in Plimray without storing copies of accounts or chats. We do not sell data or share it with advertisers.</p></div>
 </div>
 <h2 id="rights">Your choices</h2>
-<div class="card"><ul><li>You can edit your profile and delete your posts in Luma.</li><li>You can ask the developer for a copy of your data or for deletion of your account and associated server data.</li><li>Password recovery is not yet available. For help, visit <a href="support/">Luma Support</a>.</li></ul></div>
+<div class="card"><ul><li>You can edit your profile and delete your posts in Plimray.</li><li>You can ask the developer for a copy of your data or for deletion of your account and associated server data.</li><li>Password recovery is not yet available. For help, visit <a href="support/">Plimray Support</a>.</li></ul></div>
 <h2 id="terms">Terms of use</h2>
-<p class="sub">Luma is in beta. Using the app means agreeing to these rules.</p>
+<p class="sub">Plimray is in beta. Using the app means agreeing to these rules.</p>
 <div class="grid">
 <div class="card"><h3>What you can share</h3><p>Post your own photos and writing, talk to other members and share posts.</p></div>
 <div class="card"><h3>What we prohibit</h3><ul><li>Spam and bulk messages.</li><li>Impersonation, harassment and threats.</li><li>Illegal content or sharing someone else’s material without permission.</li><li>Attempts to access other accounts or disrupt the service.</li></ul></div>
@@ -138,7 +138,7 @@ details{display:none}
 <div class="card"><h3>Beta availability</h3><p>Features may change, stop working or disappear. Keep a separate copy of anything important in case data is lost.</p></div>
 <div class="card"><h3>Changes</h3><p>We may update these terms. The date at the top shows when they last changed.</p></div>
 </div></main></div>
-<footer class="wrap"><span>© 2026 Luma</span><a href="support/">Support</a><a href="status/">Service status</a><a href="#top">Back to top</a></footer>
+<footer class="wrap"><span>© 2026 Plimray</span><a href="support/">Support</a><a href="status/">Service status</a><a href="#top">Back to top</a></footer>
 <script>
 const menu=document.querySelector('details')
 const sections=[...document.querySelectorAll('main h2')]

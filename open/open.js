@@ -1,6 +1,6 @@
 'use strict'
 
-// Match Luma's profile-url.js exactly. A numeric @handle is still a username.
+// Match Plimray's profile-url.js exactly. A numeric @handle is still a username.
 // Never decode fragments as URL text or use an incoming origin or scheme.
 function profileTarget(fragment) {
   if (/^@[a-zA-Z0-9_]{3,30}$/.test(fragment)) {
@@ -28,14 +28,14 @@ if (english) {
   document.documentElement.lang = 'en'
   const home = document.querySelector('.brand'), status = document.querySelector('.more')
   home.href = '../en/'
-  home.setAttribute('aria-label', 'Luma home')
+  home.setAttribute('aria-label', 'Plimray home')
   status.href = '../en/status/'
   status.textContent = 'Service status'
   document.querySelector('label').textContent = 'Enter a username with @ or a profile number like p/123.'
   error.textContent = 'Use 3–30 letters (a–z), digits or underscores after @. Numbers after p/ cannot start with zero.'
   lookup.querySelector('button').textContent = 'Continue'
   lookup.querySelector('.hint').textContent = 'This device checks the format locally.'
-  launch.textContent = 'Open in Luma'
+  launch.textContent = 'Open in Plimray'
   document.querySelector('nav').setAttribute('aria-label', 'Documents')
   const [privacy, terms] = document.querySelectorAll('nav a')
   privacy.href = '../en/#privacy'
@@ -58,7 +58,7 @@ function render() {
   lookup.hidden = !!target
   document.getElementById('person').hidden = !!target
   title.textContent = target ? target.title : promptTitle
-  document.title = title.textContent + ' · Luma'
+  document.title = title.textContent + ' · Plimray'
   showError(!!fragment && !target)
   if (target) launch.href = target.href
 }

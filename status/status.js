@@ -16,7 +16,7 @@ check.addEventListener('click', async () => {
   if (check.disabled) return
   check.disabled = true
   check.textContent = t('Checking…','Проверяем…')
-  show('pending', t('Checking connection','Проверяем соединение'), t('Waiting for Luma to respond.','Ждём ответа от сервера Luma.'))
+  show('pending', t('Checking connection','Проверяем соединение'), t('Waiting for Plimray to respond.','Ждём ответа от сервера Plimray.'))
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), 8000)
   const start = performance.now()

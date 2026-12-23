@@ -7,8 +7,8 @@
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Открыть профиль · Luma</title>
-<meta name="description" content="Откройте профиль в приложении Luma по имени пользователя или номеру.">
+<title>Открыть профиль · Plimray</title>
+<meta name="description" content="Откройте профиль в приложении Plimray по имени пользователя или номеру.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../service.css">
 <link rel="stylesheet" href="./share.css">
@@ -17,7 +17,7 @@
 </head>
 <body>
 <header><div class="wrap">
-<a class="brand" href="../" aria-label="Luma, главная">Luma</a>
+<a class="brand" href="../" aria-label="Plimray, главная">Plimray</a>
 <a class="more" href="../status/">Состояние сервисов</a>
 </div></header>
 <main>
@@ -25,7 +25,7 @@
 <div id="person" class="mark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="13" r="6.6"/><path d="M7 33c0-6 5-9 13-9s13 3 13 9"/></svg></div>
 <canvas id="qr-code" role="img" aria-label="QR-код профиля" width="0" height="0" hidden></canvas>
 <h1 id="title">Открыть профиль</h1>
-<noscript><p class="hint">Включите JavaScript, чтобы открыть ссылку в Luma.</p></noscript>
+<noscript><p class="hint">Включите JavaScript, чтобы открыть ссылку в Plimray.</p></noscript>
 <form id="lookup" autocomplete="off" hidden>
 <p id="intro"><label for="handle">Введите имя пользователя с @ или номер профиля в формате p/123.</label></p>
 <input id="handle" type="text" placeholder="@username" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="error">
@@ -34,7 +34,7 @@
 <p class="hint">Имя и номер проверяются на этом устройстве.</p>
 </form>
 <div id="profile" hidden>
-<a class="primary" id="launch" rel="noreferrer">Открыть в Luma</a>
+<a class="primary" id="launch" rel="noreferrer">Открыть в Plimray</a>
 <div id="qr-tools" hidden>
 <div class="qr-actions">
 <button type="button" id="qr-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15.5 5v-.5A2.5 2.5 0 0 0 13 2H5a3 3 0 0 0-3 3v8a2.5 2.5 0 0 0 2.5 2.5H5"/></svg><span id="qr-copy-label">Скопировать ссылку</span></button>
@@ -43,11 +43,11 @@
 <input id="qr-address" autocomplete="off" readonly hidden aria-label="Ссылка на профиль">
 <p id="qr-status" role="status"></p>
 </div>
-<p id="profile-hint" class="hint">Чтобы посмотреть профиль, установите Luma и войдите в аккаунт.</p>
+<p id="profile-hint" class="hint">Чтобы посмотреть профиль, установите Plimray и войдите в аккаунт.</p>
 </div>
 </section>
 </main>
-<footer class="wrap"><span>© 2026 Luma</span>
+<footer class="wrap"><span>© 2026 Plimray</span>
 <nav aria-label="Документы"><a href="../#privacy">Конфиденциальность</a><a href="../#terms">Условия</a></nav>
 </footer>
 </body>
