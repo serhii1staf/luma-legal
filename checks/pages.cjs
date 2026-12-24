@@ -93,7 +93,7 @@ async function run(engine, fixtureOrigin) {
       await page.locator('footer [href="support/"]').click()
       await page.waitForURL(root+'support/')
       await sizes('support-'+lang)
-      const addr='devfeedbackmail@gmail.com'
+      const addr='plimrayme@gmail.com'
       assert.equal(await page.locator('.email').getAttribute('href'),'mailto:'+addr)
       await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.copied=text}}}))
       await page.locator('.copy').click()
