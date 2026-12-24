@@ -13,6 +13,13 @@ for (const file of files.filter(f=>f.endsWith('.html'))) {
   assert.doesNotMatch(html.replace(health,''),/workers\.dev|github\.io|\bluma\b|\/metrics\//i)
   if(file.endsWith('status/index.html'))assert.ok(html.includes('connect-src '+health+';'))
   assert.match(html,/<meta name="referrer" content="no-referrer">/)
+  assert.match(html,/<meta name="apple-mobile-web-app-title" content="Plimray">/)
+  for (const rel of ['icon','apple-touch-icon']) {
+    const links = [...html.matchAll(new RegExp('<link rel="'+rel+'" href="([^"]+)">','g'))]
+    assert.equal(links.length,1,file+' '+rel)
+    assert.equal(new URL(links[0][1],'https://example.invalid/luma-legal/'+file).href,
+      'https://example.invalid/luma-legal/app.png',file+' '+rel)
+  }
   assert.match(html,/http-equiv="Content-Security-Policy" content="default-src 'none';/)
   assert.doesNotMatch(html,/unsafe-inline|unsafe-eval|<style>|<script>|\son\w+=|\sstyle=/i)
 }
@@ -73,6 +80,9 @@ async function run(engine, fixtureOrigin) {
       }
     })
     async function sizes(name) {
+      const mark=page.locator('header .brand img')
+      assert.equal(await mark.evaluate(img=>img.src),base+'app.png')
+      assert.ok(await mark.evaluate(img=>img.naturalWidth===288&&img.naturalHeight===288))
       for (const [width,height] of [[320,568],[390,844],[844,390],[1440,900]]) {
         await page.setViewportSize({width,height})
         const bounds = await page.evaluate(() => ({
