@@ -7,9 +7,11 @@ let current
 const locale=document.querySelector(".locale")
 const alternate=locale.getAttribute("href")
 // Hold the selected section during smooth anchor navigation and focus changes.
-let target=sections.find(h=>'#'+h.id===location.hash)
+let target,anchor
 function selectAnchor(hash){
- target=sections.find(h=>'#'+h.id===hash)
+ const part=hash==='#refunds'?document.getElementById('refunds'):null
+ target=sections.find(h=>'#'+h.id===(part?'#premium':hash))
+ anchor=part?hash:undefined
  highlight()
 }
 document.addEventListener('click',e=>{
@@ -17,7 +19,7 @@ document.addEventListener('click',e=>{
  if(a && !e.defaultPrevented && !e.metaKey && !e.ctrlKey)selectAnchor(a.hash)
 })
 addEventListener('hashchange',()=>selectAnchor(location.hash))
-function resumeTracking(){target=undefined}
+function resumeTracking(){target=undefined;anchor=undefined}
 for(const type of ['wheel','touchmove'])addEventListener(type,resumeTracking,{passive:true})
 addEventListener('pointerdown',e=>{if(e.clientX>=document.documentElement.clientWidth)resumeTracking()})
 addEventListener('keydown',e=>{
@@ -26,9 +28,10 @@ addEventListener('keydown',e=>{
 function highlight(){
  const limit=document.querySelector('header').offsetHeight+48
  const section=target||sections.filter(h=>h.getBoundingClientRect().top<=limit).pop()||sections[0]
+ const href=alternate+(anchor||"#"+section.id)
+ if(locale.getAttribute("href")!==href)locale.setAttribute("href",href)
  if(section===current)return
  current=section
- locale.href=alternate+"#"+current.id
  for(const a of links){
   if(a.hash==='#'+current.id)a.setAttribute('aria-current','location')
   else a.removeAttribute('aria-current')
@@ -36,4 +39,4 @@ function highlight(){
 }
 addEventListener('scroll',highlight,{passive:true})
 addEventListener('resize',highlight)
-highlight()
+selectAnchor(location.hash)
